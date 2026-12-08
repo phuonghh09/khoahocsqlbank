@@ -23,7 +23,8 @@ function sqlWasmInline(): Plugin {
 
 export default defineConfig({
   // viteSingleFile: gom JS, CSS, worker và wasm vào một file dist/index.html duy nhất.
-  plugins: [react(), tailwindcss(), viteSingleFile()],
+  // sqlWasmInline có ở cả 2 nơi: plugins (dev server phục vụ worker qua pipeline chính) và worker.plugins (build).
+  plugins: [react(), tailwindcss(), viteSingleFile(), sqlWasmInline()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -41,10 +41,11 @@ npm run dev        # mở http://localhost:5173
 ```bash
 npm test           # kiểm tra nội dung: mọi ví dụ/lời giải SQL chạy được, tự chấm đạt, đủ cấu trúc
 npm run build      # kiểm tra kiểu TypeScript + build bản production vào dist/
-npm run smoke      # kiểm thử E2E: mở bản build bằng Chrome trên máy, duyệt các trang chính
+npm run smoke      # kiểm thử nhanh (~10 giây): mở bản build bằng Chrome, duyệt các trang chính
+npm run e2e        # kiểm thử đầy đủ (~2,5 phút): làm hết 60 bài tập, mọi quiz/kiểm tra, 20 bài học, Playground, Cài đặt…
 ```
 
-`npm run smoke` mở trực tiếp file `dist/index.html` (file://) bằng Google Chrome trên máy, nên cần chạy `npm run build` trước.
+`npm run smoke` và `npm run e2e` mở trực tiếp file `dist/index.html` (file://) bằng Google Chrome trên máy, nên cần chạy `npm run build` trước. Nếu Chrome không nằm ở vị trí mặc định của macOS, đặt biến `CHROME_PATH`.
 
 ## Bản dùng: 1 file HTML duy nhất
 
@@ -69,7 +70,7 @@ src/
     lessons/      ch01.ts … ch20.ts – nội dung từng chương
     outline.ts    danh sách cấp độ, chương
 docs/             ARCHITECTURE.md, CURRICULUM_RULES.md
-scripts/smoke.mjs kiểm thử E2E
+scripts/         smoke.mjs (kiểm thử nhanh), e2e.mjs (kiểm thử đầy đủ)
 ```
 
 Muốn thêm hoặc sửa bài học, xem [docs/CURRICULUM_RULES.md](docs/CURRICULUM_RULES.md).
