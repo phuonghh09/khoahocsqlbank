@@ -1,4 +1,4 @@
-# BANKSQL ACADEMY — Kiến trúc & quyết định kỹ thuật
+# QUERYLAB ACADEMY — Kiến trúc & quyết định kỹ thuật
 
 ## 1. Mục tiêu kỹ thuật
 

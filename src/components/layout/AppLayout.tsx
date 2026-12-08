@@ -9,7 +9,7 @@ import { useSettings } from '@/features/progress/settings'
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 rounded-lg" aria-label="BANKSQL ACADEMY – về Dashboard">
+    <Link to="/" className="flex items-center gap-2.5 rounded-lg" aria-label="QUERYLAB ACADEMY – về Dashboard">
       <svg viewBox="0 0 64 64" className="size-9" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill="#0f4c81" />
         <ellipse cx="32" cy="18" rx="16" ry="6" fill="#f5b700" />
@@ -17,7 +17,7 @@ function Logo() {
         <path d="M16 32c0 3.3 7.2 6 16 6s16-2.7 16-6" fill="none" stroke="#fff" strokeWidth="4" />
       </svg>
       <div className="leading-tight">
-        <div className="text-[0.95rem] font-extrabold tracking-tight text-brand-800 dark:text-white">BANKSQL</div>
+        <div className="text-[0.95rem] font-extrabold tracking-tight text-brand-800 dark:text-white">QUERYLAB</div>
         <div className="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-500">ACADEMY</div>
       </div>
     </Link>

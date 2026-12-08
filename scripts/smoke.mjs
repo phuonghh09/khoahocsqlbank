@@ -6,9 +6,10 @@ import puppeteer from 'puppeteer-core'
 
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const FILE = new URL('../dist/index.html', import.meta.url)
-if (!existsSync(FILE)) throw new Error('Chưa có dist/index.html – hãy chạy npm run build trước.')
-const distFiles = readdirSync(new URL('../dist/', import.meta.url))
-const BASE = pathToFileURL(FILE.pathname).href + '#'
+// E2E_URL=https://… để kiểm thử trang đã deploy thay vì file dist/index.html trên máy.
+const REMOTE = process.env.E2E_URL?.replace(/[#/]+$/, '')
+if (!REMOTE && !existsSync(FILE)) throw new Error('Chưa có dist/index.html – hãy chạy npm run build trước.')
+const BASE = REMOTE ? REMOTE + '/#' : pathToFileURL(FILE.pathname).href + '#'
 
 const errors = []
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] })
@@ -29,6 +30,8 @@ const textOf = () => page.evaluate(() => document.body.innerText)
 
 try {
   await check('Bản build chỉ gồm 1 file index.html', async () => {
+    if (REMOTE) return
+    const distFiles = readdirSync(new URL('../dist/', import.meta.url))
     if (distFiles.length !== 1 || distFiles[0] !== 'index.html') throw new Error(`dist có: ${distFiles.join(', ')}`)
   })
   for (const [path, needle] of [['/', 'Lộ trình 4 cấp độ'], ['/curriculum', 'Level 01'], ['/glossary', 'thuật ngữ'], ['/progress', 'Theo cấp độ và chương'], ['/quiz', 'Bài đánh giá cuối khóa'], ['/exercises', 'Chương 1'], ['/settings', 'Cỡ chữ'], ['/lessons/ch20', 'Báo cáo kiểm soát'], ['/quiz/level-L04', 'Level 04'], ['/khong-ton-tai', 'Không tìm thấy trang']]) {

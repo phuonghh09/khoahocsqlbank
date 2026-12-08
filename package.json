@@ -1,9 +1,9 @@
 {
-  "name": "banksql-academy",
+  "name": "querylab-academy",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "BANKSQL ACADEMY - Khóa học SQL thực hành cho nhân viên ngân hàng",
+  "description": "QUERYLAB ACADEMY - Khóa học SQL thực hành cho nhân viên ngân hàng",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -11,7 +11,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs",
+    "deploy:cf": "npm run build && wrangler pages deploy dist --project-name querylab-academy --branch main"
   },
   "dependencies": {
     "@codemirror/lang-sql": "^6.10.0",

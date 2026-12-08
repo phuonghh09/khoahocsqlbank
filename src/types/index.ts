@@ -1,5 +1,5 @@
 /**
- * Kiểu dữ liệu dùng chung cho toàn bộ BANKSQL ACADEMY.
+ * Kiểu dữ liệu dùng chung cho toàn bộ QUERYLAB ACADEMY.
  * Nội dung giáo trình (src/data) phải tuân theo các kiểu này.
  */
 

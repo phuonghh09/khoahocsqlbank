@@ -1,4 +1,4 @@
-# BANKSQL ACADEMY
+# QUERYLAB ACADEMY
 
 Khóa học SQL tương tác bằng tiếng Việt dành cho **nhân viên ngân hàng mới bắt đầu** – chưa biết gì về cơ sở dữ liệu (CSDL) và SQL. Học viên đọc bài, chạy SQL thật ngay trong trình duyệt trên database giả lập **BANK_DEMO**, làm bài tập được chấm tự động và các bài kiểm tra.
 
@@ -53,8 +53,18 @@ npm run e2e        # kiểm thử đầy đủ (~2,5 phút): làm hết 60 bài 
 
 - **Dùng ngay:** nhấp đúp để mở bằng Chrome, Edge, Firefox hoặc Safari bản mới. Không cần cài đặt, không cần mạng.
 - **Chia sẻ:** gửi file qua email, ổ chung hoặc LMS nội bộ. Mỗi người học tự mở file trên máy mình.
-- **GitHub Pages (tự động):** workflow `.github/workflows/deploy.yml` chạy test, build rồi deploy mỗi khi push lên `main`. Lần đầu, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**. Trang sẽ có địa chỉ `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
-- **Nơi khác (tùy chọn):** tải file lên bất kỳ dịch vụ web tĩnh nào, ví dụ Cloudflare Pages: `npx wrangler pages deploy dist --project-name banksql-academy`. Không cần biến môi trường hay cấu hình chuyển hướng, vì địa chỉ trang dùng dạng `#/...`.
+- **Cloudflare Pages qua Git (đang dùng):** Cloudflare tự build và deploy mỗi khi push lên `main`. Thiết lập một lần trong Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, chọn repo này, rồi điền:
+
+  | Mục | Giá trị |
+  |---|---|
+  | Production branch | `main` |
+  | Framework preset | `None` |
+  | Build command | `npm test && npm run build` |
+  | Build output directory | `dist` |
+
+  Không cần biến môi trường hay API key. Phiên bản Node lấy từ file `.node-version` (22). Nếu `npm test` lỗi, Cloudflare dừng lại và **giữ nguyên bản đang chạy**, nên nội dung sai không bị đưa lên.
+- **Deploy tay (tùy chọn):** `npx wrangler login` một lần, sau đó `npm run deploy:cf`.
+- **Kiểm thử trang đã deploy:** `E2E_URL=https://<địa-chỉ>.pages.dev npm run e2e`.
 
 Lưu ý: tiến độ học được lưu trong trình duyệt, gắn với **đúng file và đúng vị trí đã mở**. Nếu di chuyển hoặc đổi tên file, trình duyệt coi đó là file mới và tiến độ bắt đầu lại từ đầu.
 
@@ -70,7 +80,7 @@ src/
     lessons/      ch01.ts … ch20.ts – nội dung từng chương
     outline.ts    danh sách cấp độ, chương
 docs/             ARCHITECTURE.md, CURRICULUM_RULES.md
-scripts/         smoke.mjs (kiểm thử nhanh), e2e.mjs (kiểm thử đầy đủ)
+scripts/          smoke.mjs (kiểm thử nhanh), e2e.mjs (kiểm thử đầy đủ)
 ```
 
 Muốn thêm hoặc sửa bài học, xem [docs/CURRICULUM_RULES.md](docs/CURRICULUM_RULES.md).

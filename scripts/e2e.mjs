@@ -9,8 +9,10 @@ import puppeteer from 'puppeteer-core'
 
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const FILE = new URL('../dist/index.html', import.meta.url)
-if (!existsSync(FILE)) throw new Error('Chưa có dist/index.html – hãy chạy npm run build trước.')
-const BASE = pathToFileURL(FILE.pathname).href + '#'
+// E2E_URL=https://… để kiểm thử trang đã deploy thay vì file dist/index.html trên máy.
+const REMOTE = process.env.E2E_URL?.replace(/[#/]+$/, '')
+if (!REMOTE && !existsSync(FILE)) throw new Error('Chưa có dist/index.html – hãy chạy npm run build trước.')
+const BASE = REMOTE ? REMOTE + '/#' : pathToFileURL(FILE.pathname).href + '#'
 const CHAPTER_IDS = Array.from({ length: 20 }, (_, i) => `ch${String(i + 1).padStart(2, '0')}`)
 const LEVEL_IDS = ['L01', 'L02', 'L03', 'L04']
 
