@@ -53,17 +53,9 @@ npm run e2e        # kiểm thử đầy đủ (~2,5 phút): làm hết 60 bài 
 
 - **Dùng ngay:** nhấp đúp để mở bằng Chrome, Edge, Firefox hoặc Safari bản mới. Không cần cài đặt, không cần mạng.
 - **Chia sẻ:** gửi file qua email, ổ chung hoặc LMS nội bộ. Mỗi người học tự mở file trên máy mình.
-- **Cloudflare Pages qua Git (đang dùng):** Cloudflare tự build và deploy mỗi khi push lên `main`. Thiết lập một lần trong Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, chọn repo này, rồi điền:
-
-  | Mục | Giá trị |
-  |---|---|
-  | Production branch | `main` |
-  | Framework preset | `None` |
-  | Build command | `npm test && npm run build` |
-  | Build output directory | `dist` |
-
-  Không cần biến môi trường hay API key. Phiên bản Node lấy từ file `.node-version` (22). Nếu `npm test` lỗi, Cloudflare dừng lại và **giữ nguyên bản đang chạy**, nên nội dung sai không bị đưa lên.
-- **Deploy tay (tùy chọn):** `npx wrangler login` một lần, sau đó `npm run deploy:cf`.
+- **GitHub Pages (đang dùng):** workflow `.github/workflows/deploy.yml` tự kiểm tra (`npm test`), build rồi deploy mỗi khi push lên `main`. Thiết lập một lần: trên GitHub vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**. Trang có địa chỉ `https://<tên-tài-khoản>.github.io/<tên-repo>/`. Nếu `npm test` lỗi, workflow dừng lại và bản đang chạy được giữ nguyên.
+- **Cloudflare Pages (tùy chọn):** **Workers & Pages → Create → Pages → Connect to Git**, chọn repo; Build command `npm test && npm run build`, Build output directory `dist`, Framework preset `None`.
+- **Deploy tay lên Cloudflare (tùy chọn):** `npx wrangler login` một lần, sau đó `npm run deploy:cf`.
 - **Kiểm thử trang đã deploy:** `E2E_URL=https://<địa-chỉ>.pages.dev npm run e2e`.
 
 Lưu ý: tiến độ học được lưu trong trình duyệt, gắn với **đúng file và đúng vị trí đã mở**. Nếu di chuyển hoặc đổi tên file, trình duyệt coi đó là file mới và tiến độ bắt đầu lại từ đầu.
