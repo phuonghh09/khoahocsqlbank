@@ -4,8 +4,8 @@ export const LEVELS: Level[] = [
   {
     id: 'L01',
     number: 1,
-    title: 'Database Foundation',
-    subtitle: 'Nền tảng cơ sở dữ liệu',
+    title: 'Nền tảng cơ sở dữ liệu',
+    subtitle: 'Database Foundation',
     goal: 'Hiểu dữ liệu, cơ sở dữ liệu và cách tổ chức dữ liệu ngân hàng.',
     durationHours: 6,
     color: 'sky',
@@ -14,8 +14,8 @@ export const LEVELS: Level[] = [
   {
     id: 'L02',
     number: 2,
-    title: 'SQL Fundamentals',
-    subtitle: 'SQL căn bản',
+    title: 'SQL căn bản',
+    subtitle: 'SQL Fundamentals',
     goal: 'Viết truy vấn SQL cơ bản để lấy, lọc, sắp xếp và xử lý dữ liệu.',
     durationHours: 10,
     color: 'emerald',
@@ -24,8 +24,8 @@ export const LEVELS: Level[] = [
   {
     id: 'L03',
     number: 3,
-    title: 'Data Analysis & Reporting',
-    subtitle: 'Tổng hợp & kết hợp bảng',
+    title: 'Tổng hợp và kết hợp bảng',
+    subtitle: 'Data Analysis & Reporting',
     goal: 'Tổng hợp số liệu, kết hợp nhiều bảng và lập báo cáo đơn giản.',
     durationHours: 8,
     color: 'violet',
@@ -34,8 +34,8 @@ export const LEVELS: Level[] = [
   {
     id: 'L04',
     number: 4,
-    title: 'Banking Data Practice',
-    subtitle: 'Thực hành dữ liệu ngân hàng',
+    title: 'Thực hành dữ liệu ngân hàng',
+    subtitle: 'Banking Data Practice',
     goal: 'Vận dụng toàn bộ kiến thức đã học vào các tình huống dữ liệu ngân hàng giả lập.',
     durationHours: 10,
     color: 'rose',

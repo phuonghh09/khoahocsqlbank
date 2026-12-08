@@ -42,8 +42,8 @@ try {
   }
   await check('Playground khởi tạo SQLite và chạy truy vấn', async () => {
     await open('/playground')
-    await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Run' && !b.disabled), { timeout: 20000 })
-    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Run').click())
+    await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Chạy' && !b.disabled), { timeout: 20000 })
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Chạy').click())
     await page.waitForFunction(() => document.body.innerText.includes('Chi nhánh Phú Quốc') && document.body.innerText.includes('Thành công'), { timeout: 10000 })
   })
   await check('Playground hiển thị lỗi SQL dễ hiểu', async () => {
@@ -53,7 +53,7 @@ try {
     })
     await page.keyboard.down('Meta'); await page.keyboard.press('a'); await page.keyboard.up('Meta')
     await page.keyboard.type('SELECT * FROM CUSTOMER')
-    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Run').click())
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Chạy').click())
     await page.waitForFunction(() => document.body.innerText.includes('Không tìm thấy bảng'), { timeout: 10000 })
   })
   await check('Bài học Chương 1: chạy ví dụ, đánh dấu hoàn thành, lưu sau reload', async () => {

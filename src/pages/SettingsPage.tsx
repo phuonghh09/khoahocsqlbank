@@ -107,12 +107,12 @@ export default function SettingsPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm">
             <div className="flex items-center gap-2 font-medium">
-              <Database className="size-4" /> Reset database Playground
+              <Database className="size-4" /> Khôi phục dữ liệu Playground
             </div>
             <div className="text-slate-500">Khôi phục BANK_DEMO về dữ liệu gốc sau khi bạn thử INSERT/UPDATE/DELETE.</div>
           </div>
           <button type="button" className="btn-secondary shrink-0" onClick={() => setDialog('db')}>
-            <RotateCcw className="size-4" /> Reset database
+            <RotateCcw className="size-4" /> Khôi phục dữ liệu
           </button>
         </div>
         <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
@@ -130,9 +130,9 @@ export default function SettingsPage() {
 
       <ConfirmDialog
         open={dialog !== null}
-        title={dialog === 'progress' ? 'Xóa toàn bộ tiến độ?' : 'Reset database Playground?'}
+        title={dialog === 'progress' ? 'Xóa toàn bộ tiến độ?' : 'Khôi phục dữ liệu Playground?'}
         danger={dialog === 'progress'}
-        confirmLabel={dialog === 'progress' ? 'Xóa vĩnh viễn' : 'Reset'}
+        confirmLabel={dialog === 'progress' ? 'Xóa vĩnh viễn' : 'Khôi phục'}
         onConfirm={doReset}
         onCancel={() => setDialog(null)}
       >

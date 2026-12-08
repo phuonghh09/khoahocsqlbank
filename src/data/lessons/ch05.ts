@@ -41,7 +41,7 @@ const lesson: Lesson = {
       '`ALTER TABLE t DROP COLUMN c` – xóa cột (SQLite từ phiên bản 3.35).',
       '`DROP TABLE t` – xóa **cả cấu trúc lẫn toàn bộ dữ liệu**. `DROP TABLE IF EXISTS t` không báo lỗi nếu bảng không tồn tại.',
     ]),
-    C('warning', 'Trong môi trường thật, DDL trên bảng đang chạy (đặc biệt là `DROP`) thường phải qua phê duyệt thay đổi, sao lưu trước và chạy ngoài giờ giao dịch. Trong Playground này bạn có thể thử thoải mái: nút **Reset** sẽ khôi phục BANK_DEMO.', 'Cẩn thận với DROP'),
+    C('warning', 'Trong môi trường thật, DDL trên bảng đang chạy (đặc biệt là `DROP`) thường phải qua phê duyệt thay đổi, sao lưu trước và chạy ngoài giờ giao dịch. Trong Playground này bạn có thể thử thoải mái: nút **Khôi phục dữ liệu** sẽ đưa BANK_DEMO về dữ liệu gốc.', 'Cẩn thận với DROP'),
   ],
   syntax: {
     code: `CREATE TABLE ten_bang (

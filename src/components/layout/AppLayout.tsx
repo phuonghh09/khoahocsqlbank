@@ -109,7 +109,7 @@ export function AppLayout() {
           </button>
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-              <span className="hidden sm:inline">SQL từ con số 0 — </span>Ứng dụng trong nghiệp vụ ngân hàng
+              SQL cho nghiệp vụ ngân hàng<span className="hidden sm:inline"> — từ nền tảng đến phân tích và báo cáo</span>
             </div>
             <div className="mt-1 flex max-w-xs items-center gap-2">
               <ProgressBar value={progress.ratio} label="Tiến độ khóa học" />

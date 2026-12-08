@@ -29,7 +29,7 @@ export default function DashboardPage() {
         <div className="bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-6 py-8 text-white sm:px-8">
           <div className="max-w-2xl">
             <div className="text-sm font-medium text-gold-400">{greet}{learnerName ? `, ${learnerName}` : ''} 👋</div>
-            <h1 className="mt-2 text-2xl font-bold leading-tight sm:text-3xl">Học SQL từ con số 0 — áp dụng ngay vào dữ liệu ngân hàng</h1>
+            <h1 className="mt-2 text-balance text-2xl font-bold leading-tight sm:text-3xl">Làm chủ SQL để khai thác dữ liệu ngân hàng chủ động và chính xác</h1>
             <p className="mt-2 text-brand-100">{COURSE_STATS.levels} cấp độ · {COURSE_STATS.chapters} chương · khoảng {COURSE_STATS.hours} giờ học, dành cho người mới bắt đầu, thực hành trực tiếp trên database giả lập BANK_DEMO ngay trong trình duyệt.</p>
             {!learnerName && (
               <form

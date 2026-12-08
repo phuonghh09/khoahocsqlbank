@@ -111,17 +111,17 @@ export default function PlaygroundPage() {
             </Suspense>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="btn-primary" onClick={run} disabled={busy || dbState.status !== 'ready'}>
-                <Play className="size-4" /> {busy ? 'Đang chạy…' : dbState.status === 'ready' ? 'Run' : 'Đang khởi tạo…'}
+                <Play className="size-4" /> {busy ? 'Đang chạy…' : dbState.status === 'ready' ? 'Chạy' : 'Đang khởi tạo…'}
               </button>
               <button type="button" className="btn-secondary" onClick={() => { setDraft(''); setOutcome(null); setError(null) }}>
-                <Eraser className="size-4" /> Clear
+                <Eraser className="size-4" /> Xóa
               </button>
               <button type="button" className="btn-secondary" onClick={() => setConfirmReset(true)} disabled={busy}>
-                <RotateCcw className="size-4" /> Reset Database
+                <RotateCcw className="size-4" /> Khôi phục dữ liệu
               </button>
               <span className="ml-auto text-xs text-slate-500">Ctrl/⌘ + Enter để chạy · nhiều câu lệnh cách nhau bằng dấu ;</span>
             </div>
-            {dirty && <Callout tone="warning" title="Database đã bị thay đổi">Bạn vừa chạy lệnh làm thay đổi dữ liệu/cấu trúc. Bấm “Reset Database” để quay về dữ liệu gốc bất cứ lúc nào. Bài tập và ví dụ trong bài học luôn chạy trên dữ liệu gốc nên không bị ảnh hưởng.</Callout>}
+            {dirty && <Callout tone="warning" title="Database đã bị thay đổi">Bạn vừa chạy lệnh làm thay đổi dữ liệu/cấu trúc. Bấm “Khôi phục dữ liệu” để quay về dữ liệu gốc bất cứ lúc nào. Bài tập và ví dụ trong bài học luôn chạy trên dữ liệu gốc nên không bị ảnh hưởng.</Callout>}
           </div>
 
           <section aria-label="Kết quả truy vấn" className="min-h-24">
@@ -244,9 +244,9 @@ export default function PlaygroundPage() {
           void execute()
         }}
       >
-        Câu lệnh có chứa <strong>{pendingMutation?.join(', ')}</strong>. Thay đổi chỉ áp dụng cho database demo trong trình duyệt của bạn và có thể khôi phục bằng nút “Reset Database”. Hãy chắc chắn điều kiện WHERE đúng như bạn mong muốn.
+        Câu lệnh có chứa <strong>{pendingMutation?.join(', ')}</strong>. Thay đổi chỉ áp dụng cho database demo trong trình duyệt của bạn và có thể khôi phục bằng nút “Khôi phục dữ liệu”. Hãy chắc chắn điều kiện WHERE đúng như bạn mong muốn.
       </ConfirmDialog>
-      <ConfirmDialog open={confirmReset} title="Reset database?" confirmLabel="Reset" onCancel={() => setConfirmReset(false)} onConfirm={reset}>
+      <ConfirmDialog open={confirmReset} title="Khôi phục dữ liệu gốc?" confirmLabel="Khôi phục" onCancel={() => setConfirmReset(false)} onConfirm={reset}>
         Mọi thay đổi bạn đã thực hiện trong Playground sẽ bị hủy và BANK_DEMO quay về dữ liệu gốc.
       </ConfirmDialog>
     </div>
