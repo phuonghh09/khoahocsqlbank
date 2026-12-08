@@ -14,6 +14,8 @@ import { ResultTable } from '@/components/ui/ResultTable'
 import { ExerciseRunner } from '@/features/exercises/ExerciseRunner'
 import { QuizRunner } from '@/features/quiz/QuizRunner'
 import { useDbStatus } from '@/hooks/useDbStatus'
+import { useScrollSpy } from '@/hooks/useScrollSpy'
+import { ScrollLink } from '@/components/ui/ScrollLink'
 
 const SECTIONS = [
   ['muc-tieu', '1. Mục tiêu bài học'],
@@ -28,6 +30,7 @@ const SECTIONS = [
   ['kiem-tra', '11. Kiểm tra nhanh'],
   ['tom-tat', '12. Tóm tắt và thuật ngữ'],
 ] as const
+const SECTION_IDS = SECTIONS.map(([id]) => id)
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -47,6 +50,7 @@ export default function LessonPage() {
   const { chapters, exercises, quizzes, openChapter, completeChapter, reopenChapter, recordExercise, recordQuiz } = useProgress()
   const status = chapterStatus(chapters, chapterId)
   const dbState = useDbStatus(true)
+  const activeSection = useScrollSpy(SECTION_IDS, 120, state.status === 'ready')
 
   useEffect(() => {
     if (meta && state.status === 'ready' && state.data) openChapter(meta.id, `Chương ${meta.number}. ${meta.title}`)
@@ -373,9 +377,17 @@ export default function LessonPage() {
             <ul className="space-y-0.5 text-sm">
               {SECTIONS.map(([id, t]) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="block rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                  <ScrollLink
+                    to={id}
+                    aria-current={activeSection === id ? 'location' : undefined}
+                    className={`block rounded-md border-l-2 px-2 py-1 transition-colors ${
+                      activeSection === id
+                        ? 'border-brand-600 bg-brand-50 font-semibold text-brand-700 dark:border-brand-400 dark:bg-brand-900/40 dark:text-brand-200'
+                        : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
+                    }`}
+                  >
                     {t}
-                  </a>
+                  </ScrollLink>
                 </li>
               ))}
             </ul>
@@ -385,18 +397,18 @@ export default function LessonPage() {
             <ul className="space-y-1.5">
               {lesson.exercises.map((ex, i) => (
                 <li key={ex.id} className="flex items-center justify-between gap-2">
-                  <a href={`#${ex.id}`} className="truncate hover:underline">
+                  <ScrollLink to={ex.id} className="truncate hover:underline">
                     Bài {i + 1}
-                  </a>
+                  </ScrollLink>
                   <span className={`text-xs ${exercises[ex.id]?.status === 'passed' ? 'text-emerald-600' : 'text-slate-400'}`}>
                     {exercises[ex.id]?.status === 'passed' ? 'Đạt' : exercises[ex.id] ? 'Đã thử' : 'Chưa làm'}
                   </span>
                 </li>
               ))}
               <li className="flex items-center justify-between gap-2 border-t border-slate-200 pt-1.5 dark:border-slate-800">
-                <a href="#kiem-tra" className="hover:underline">
+                <ScrollLink to="kiem-tra" className="hover:underline">
                   Kiểm tra nhanh
-                </a>
+                </ScrollLink>
                 <span className="text-xs text-slate-500">{quizzes[chapterId] ? `${quizzes[chapterId].best}/${quizzes[chapterId].total}` : '—'}</span>
               </li>
             </ul>

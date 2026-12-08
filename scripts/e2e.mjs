@@ -85,6 +85,16 @@ const waitEditor = async (pred, msg, timeout = 5000) => {
     await page.waitForFunction((VIEW, src) => { const v = eval(VIEW); return v && new Function('t', 'return ' + src)(v.state.doc.toString()) }, { timeout }, VIEW, pred)
   } catch { throw new Error(msg) }
 }
+/** Chờ trang ngừng cuộn (scrollY không đổi trong 300ms). */
+const waitScrollStop = async () => {
+  let last = -1
+  for (let i = 0; i < 40; i++) {
+    await new Promise((r) => setTimeout(r, 150))
+    const y = await page.evaluate(() => scrollY)
+    if (y === last) return
+    last = y
+  }
+}
 const countLinks = (prefix) => page.evaluate((p) => document.querySelectorAll(`a[href^="${p}"]`).length, prefix)
 
 /** Làm quiz đang hiển thị: lần 1 chọn đáp án đầu để lấy đáp án đúng, lần 2 làm đúng hết. Trả về số câu. */
@@ -261,6 +271,39 @@ try {
   })
 
   /* ----------------------- Tiến độ / Dashboard / Giáo trình ----------------------- */
+  await check('Bài học – mục lục: bấm cuộn tới đúng phần (không ra 404), highlight theo vị trí cuộn', async () => {
+    await open('/lessons/ch07')
+    await page.waitForSelector('nav[aria-label="Mục lục bài học"] a', { timeout: 20000 })
+    const active = () => page.evaluate(() => document.querySelector('nav[aria-label="Mục lục bài học"] a[aria-current]')?.getAttribute('href'))
+    assert((await active()) === '#muc-tieu', `Đầu trang highlight ${await active()}`)
+    const ids = await page.evaluate(() => [...document.querySelectorAll('nav[aria-label="Mục lục bài học"] a')].map((a) => a.getAttribute('href').slice(1)))
+    assert(ids.length === 11, `Mục lục có ${ids.length} mục`)
+    for (const id of ids) {
+      await page.click(`nav[aria-label="Mục lục bài học"] a[href="#${id}"]`)
+      await new Promise((r) => setTimeout(r, 50))
+      assert((await active()) === '#' + id, `Bấm "${id}" nhưng mục lục không sáng ngay mục đó (đang sáng ${await active()})`)
+      await waitScrollStop()
+      const st = await page.evaluate((id) => ({ hash: location.hash, top: Math.round(document.getElementById(id).getBoundingClientRect().top), notFound: document.body.innerText.includes('Không tìm thấy trang') }), id)
+      assert(st.hash === '#/lessons/ch07' && !st.notFound, `Bấm "${id}" đổi trang thành ${st.hash}`)
+      const atBottom = await page.evaluate(() => innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+      assert(atBottom || Math.abs(st.top - 96) < 30, `Bấm "${id}": phần đích ở ${st.top}px, không ở đầu màn hình`)
+      if (!atBottom) assert((await active()) === '#' + id, `Bấm "${id}" nhưng highlight ${await active()}`)
+    }
+    // Cuộn tay: highlight đổi theo
+    await page.evaluate(() => window.scrollTo({ top: document.getElementById('cu-phap').offsetTop + 200 - 0, behavior: 'instant' }))
+    await page.evaluate(() => { const el = document.getElementById('cu-phap'); window.scrollBy({ top: el.getBoundingClientRect().top - 100, behavior: 'instant' }) })
+    await new Promise((r) => setTimeout(r, 300))
+    assert((await active()) === '#cu-phap', `Cuộn tới Cú pháp nhưng highlight ${await active()}`)
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+    await new Promise((r) => setTimeout(r, 300))
+    assert((await active()) === '#tom-tat', `Cuối trang nhưng highlight ${await active()}`)
+    // Khung "Tiến độ bài học": link Bài 1 và Kiểm tra nhanh
+    await page.evaluate(() => [...document.querySelectorAll('aside a')].find((a) => a.textContent.trim() === 'Bài 1').click())
+    await waitScrollStop()
+    assert((await page.evaluate(() => location.hash)) === '#/lessons/ch07', 'Link "Bài 1" làm đổi trang')
+    return `${ids.length} mục`
+  })
+
   await check('Tiến độ – điểm tổng hợp 100/100, 20/20 chương', async () => {
     await open('/progress')
     await waitText('Điểm tổng hợp')

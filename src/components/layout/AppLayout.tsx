@@ -6,6 +6,7 @@ import { Loading, ProgressBar } from '@/components/ui/primitives'
 import { useProgress } from '@/features/progress/store'
 import { overallProgress } from '@/features/progress/scoring'
 import { useSettings } from '@/features/progress/settings'
+import { ScrollLink } from '@/components/ui/ScrollLink'
 
 function Logo() {
   return (
@@ -68,9 +69,9 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow">
+      <ScrollLink to="main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow">
         Bỏ qua điều hướng
-      </a>
+      </ScrollLink>
 
       {/* Sidebar desktop */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white px-4 py-5 lg:flex dark:border-slate-800 dark:bg-slate-900">
