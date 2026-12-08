@@ -1,0 +1,97 @@
+import type { ChapterMeta, Level } from '@/types'
+
+export const LEVELS: Level[] = [
+  {
+    id: 'L01',
+    number: 1,
+    title: 'Database Foundation',
+    subtitle: 'Nền tảng cơ sở dữ liệu',
+    goal: 'Hiểu dữ liệu, cơ sở dữ liệu và cách tổ chức dữ liệu ngân hàng.',
+    durationHours: 6,
+    color: 'sky',
+    chapterIds: ['ch01', 'ch02', 'ch03', 'ch04', 'ch05'],
+  },
+  {
+    id: 'L02',
+    number: 2,
+    title: 'SQL Fundamentals',
+    subtitle: 'SQL căn bản',
+    goal: 'Viết truy vấn SQL cơ bản để lấy, lọc, sắp xếp và xử lý dữ liệu.',
+    durationHours: 10,
+    color: 'emerald',
+    chapterIds: ['ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11'],
+  },
+  {
+    id: 'L03',
+    number: 3,
+    title: 'Data Analysis & Reporting',
+    subtitle: 'Tổng hợp & kết hợp bảng',
+    goal: 'Tổng hợp số liệu, kết hợp nhiều bảng và lập báo cáo đơn giản.',
+    durationHours: 8,
+    color: 'violet',
+    chapterIds: ['ch12', 'ch13', 'ch14', 'ch15'],
+  },
+  {
+    id: 'L04',
+    number: 4,
+    title: 'Banking Data Practice',
+    subtitle: 'Thực hành dữ liệu ngân hàng',
+    goal: 'Vận dụng toàn bộ kiến thức đã học vào các tình huống dữ liệu ngân hàng giả lập.',
+    durationHours: 10,
+    color: 'rose',
+    chapterIds: ['ch16', 'ch17', 'ch18', 'ch19', 'ch20'],
+  },
+]
+
+const c = (number: number, levelId: string, title: string, summary: string, durationMin: number, hasSqlPractice = true): ChapterMeta => ({
+  id: `ch${String(number).padStart(2, '0')}`,
+  number,
+  levelId,
+  title,
+  summary,
+  durationMin,
+  hasSqlPractice,
+})
+
+export const CHAPTERS: ChapterMeta[] = [
+  c(1, 'L01', 'Tổng quan dữ liệu và cơ sở dữ liệu', 'Dữ liệu là gì, database, DBMS, RDBMS, bảng – dòng – cột qua ví dụ ngân hàng.', 60),
+  c(2, 'L01', 'Mô hình dữ liệu', 'Bản ghi, trường, khóa chính, khóa ngoại, quan hệ 1-1, 1-n, n-n và sơ đồ ERD.', 70),
+  c(3, 'L01', 'SQL là gì', 'Vai trò của SQL, cách DBMS xử lý một câu truy vấn và các nhóm lệnh SQL.', 70),
+  c(4, 'L01', 'Kiểu dữ liệu', 'INTEGER, REAL, TEXT, DATE/TIME, DECIMAL, BOOLEAN và cách chọn kiểu phù hợp.', 70),
+  c(5, 'L01', 'Tạo và quản lý bảng', 'CREATE/ALTER/DROP TABLE và các ràng buộc PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, DEFAULT, CHECK.', 90),
+  c(6, 'L02', 'SELECT – lấy dữ liệu', 'Chọn cột, SELECT *, đặt bí danh với AS, loại trùng với DISTINCT.', 90),
+  c(7, 'L02', 'WHERE – lọc dữ liệu', 'So sánh, AND, OR, NOT, IN, BETWEEN, LIKE, IS NULL.', 110),
+  c(8, 'L02', 'ORDER BY và giới hạn kết quả', 'Sắp xếp ASC/DESC, LIMIT, OFFSET và khác biệt cú pháp giữa các hệ quản trị.', 90),
+  c(9, 'L02', 'Hàm xử lý chuỗi', 'Nối chuỗi, UPPER, LOWER, TRIM, LENGTH, SUBSTR, REPLACE.', 100),
+  c(10, 'L02', 'Ngày và giờ', 'DATE, DATETIME, STRFTIME, JULIANDAY và lọc theo khoảng thời gian.', 110),
+  c(11, 'L02', 'CASE WHEN và NULL', 'Phân loại bằng CASE WHEN, xử lý dữ liệu thiếu với COALESCE, NULLIF.', 100),
+  c(12, 'L03', 'Hàm tổng hợp', 'COUNT, SUM, AVG, MIN, MAX và cách chúng xử lý NULL.', 100),
+  c(13, 'L03', 'GROUP BY và HAVING', 'Tổng hợp theo chi nhánh, phân khúc, loại tài khoản; lọc nhóm với HAVING.', 120),
+  c(14, 'L03', 'JOIN – kết hợp bảng', 'INNER JOIN, LEFT JOIN, CROSS JOIN và cách tránh nhân bản dữ liệu.', 140),
+  c(15, 'L03', 'Toán tử tập hợp', 'UNION, UNION ALL, INTERSECT, EXCEPT và điều kiện tương thích.', 110),
+  c(16, 'L04', 'Dữ liệu khách hàng (CIF/KYC)', 'Hồ sơ khách hàng, phân khúc, trạng thái KYC, dữ liệu thiếu và hồ sơ trùng.', 110),
+  c(17, 'L04', 'Tài khoản và số dư', 'Tài khoản thanh toán/tiết kiệm, trạng thái, số dư theo khách hàng và chi nhánh.', 110),
+  c(18, 'L04', 'Giao dịch', 'Ghi nợ/ghi có, kênh, trạng thái, giao dịch đảo và dòng tiền ròng.', 120),
+  c(19, 'L04', 'Khoản vay và trả nợ', 'Dư nợ, kỳ hạn, ngày đến hạn, DPD và phân loại tình trạng khoản vay (minh họa).', 120),
+  c(20, 'L04', 'Báo cáo kiểm soát và đối soát', 'Giao dịch giá trị lớn, mẫu bất thường minh họa, đối chiếu dữ liệu.', 110),
+]
+
+/** Con số tổng quan hiển thị trên giao diện – luôn tính từ outline, không gõ cố định. */
+export const COURSE_STATS = {
+  levels: LEVELS.length,
+  chapters: CHAPTERS.length,
+  hours: LEVELS.reduce((s, l) => s + l.durationHours, 0),
+}
+
+export const chapterById = (id: string) => CHAPTERS.find((ch) => ch.id === id)
+export const levelById = (id: string) => LEVELS.find((l) => l.id === id)
+export const chaptersOfLevel = (levelId: string) => CHAPTERS.filter((ch) => ch.levelId === levelId)
+export const adjacentChapters = (id: string) => {
+  const i = CHAPTERS.findIndex((ch) => ch.id === id)
+  return { prev: i > 0 ? CHAPTERS[i - 1] : undefined, next: i >= 0 && i < CHAPTERS.length - 1 ? CHAPTERS[i + 1] : undefined }
+}
+export const formatDuration = (min: number) => {
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  return h ? (m ? `${h} giờ ${m} phút` : `${h} giờ`) : `${m} phút`
+}

@@ -1,0 +1,75 @@
+# BANKSQL ACADEMY
+
+Khóa học SQL tương tác bằng tiếng Việt dành cho **nhân viên ngân hàng mới bắt đầu** – chưa biết gì về cơ sở dữ liệu (CSDL) và SQL. Học viên đọc bài, chạy SQL thật ngay trong trình duyệt trên database giả lập **BANK_DEMO**, làm bài tập được chấm tự động và các bài kiểm tra.
+
+- **4 cấp độ · 20 chương · khoảng 34 giờ học**, kèm bài kiểm tra từng cấp độ và bài đánh giá cuối khóa
+  1. Nền tảng CSDL (ch01–05)
+  2. SQL căn bản (ch06–11)
+  3. Tổng hợp và kết hợp bảng (ch12–15)
+  4. Thực hành dữ liệu ngân hàng (ch16–20)
+- Mỗi chương gồm: mục tiêu, tình huống, khái niệm, cú pháp, ví dụ chạy được, thực hành có hướng dẫn, 3 bài tập (cơ bản → thử thách), lỗi thường gặp, quiz, tóm tắt và thuật ngữ.
+- Toàn bộ ứng dụng là **1 file HTML**: không có máy chủ, không cần API key, không cần tài khoản.
+
+## Tính năng thật và giới hạn
+
+| Hạng mục | Trạng thái |
+|---|---|
+| SQL Playground (SQLite chạy trong trình duyệt bằng sql.js) | Thật – chạy SQL thật trên dữ liệu giả lập |
+| Chấm bài tập tự động (so sánh tập kết quả với lời giải) | Thật |
+| Quiz chương, kiểm tra cấp độ, bài đánh giá cuối khóa | Thật |
+| Lưu tiến độ học | Thật, nhưng chỉ lưu trong trình duyệt (localStorage), không đồng bộ giữa các máy |
+| Dữ liệu BANK_DEMO | **Giả lập** – sinh bằng thuật toán với seed cố định, không có dữ liệu khách hàng thật |
+| Đăng nhập, quản lý học viên, máy chủ | **Không có** |
+| AI Tutor, dự án cuối khóa | **Đã bỏ** để giữ ứng dụng đơn giản |
+
+Các chỉ số nghiệp vụ trong bài, như DPD, nhóm quá hạn, ngưỡng giao dịch lớn và các mẫu bất thường, **chỉ là ví dụ đào tạo**, không phải quy định pháp lý hay ngưỡng chính thức.
+
+## Yêu cầu
+
+- Node.js 20 trở lên (đã kiểm tra với Node 26) và npm.
+- Trên máy Mac chip Apple, nếu gặp lỗi `Bad CPU type` khi chạy `npm`, hãy dùng Node cài qua Homebrew: `export PATH=/opt/homebrew/bin:$PATH`.
+
+## Chạy trên máy
+
+```bash
+npm install
+npm run dev        # mở http://localhost:5173
+```
+
+## Kiểm tra
+
+```bash
+npm test           # kiểm tra nội dung: mọi ví dụ/lời giải SQL chạy được, tự chấm đạt, đủ cấu trúc
+npm run build      # kiểm tra kiểu TypeScript + build bản production vào dist/
+npm run smoke      # kiểm thử E2E: mở bản build bằng Chrome trên máy, duyệt các trang chính
+```
+
+`npm run smoke` mở trực tiếp file `dist/index.html` (file://) bằng Google Chrome trên máy, nên cần chạy `npm run build` trước.
+
+## Bản dùng: 1 file HTML duy nhất
+
+`npm run build` tạo ra **một file duy nhất `dist/index.html`** (khoảng 2,2 MB). File này đã nhúng sẵn toàn bộ giao diện, nội dung bài học, SQLite và dữ liệu BANK_DEMO.
+
+- **Dùng ngay:** nhấp đúp để mở bằng Chrome, Edge, Firefox hoặc Safari bản mới. Không cần cài đặt, không cần mạng.
+- **Chia sẻ:** gửi file qua email, ổ chung hoặc LMS nội bộ. Mỗi người học tự mở file trên máy mình.
+- **GitHub Pages (tự động):** workflow `.github/workflows/deploy.yml` chạy test, build rồi deploy mỗi khi push lên `main`. Lần đầu, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**. Trang sẽ có địa chỉ `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
+- **Nơi khác (tùy chọn):** tải file lên bất kỳ dịch vụ web tĩnh nào, ví dụ Cloudflare Pages: `npx wrangler pages deploy dist --project-name banksql-academy`. Không cần biến môi trường hay cấu hình chuyển hướng, vì địa chỉ trang dùng dạng `#/...`.
+
+Lưu ý: tiến độ học được lưu trong trình duyệt, gắn với **đúng file và đúng vị trí đã mở**. Nếu di chuyển hoặc đổi tên file, trình duyệt coi đó là file mới và tiến độ bắt đầu lại từ đầu.
+
+## Cấu trúc thư mục
+
+```
+src/
+  app/            định tuyến
+  pages/          các trang (Dashboard, Giáo trình, Bài học, Playground, Bài tập, Kiểm tra, Tiến độ, Thuật ngữ, Cài đặt)
+  features/       playground (SQLite worker, chấm bài), quiz, progress, lessons
+  data/
+    bank-demo/    schema + bộ sinh dữ liệu BANK_DEMO
+    lessons/      ch01.ts … ch20.ts – nội dung từng chương
+    outline.ts    danh sách cấp độ, chương
+docs/             ARCHITECTURE.md, CURRICULUM_RULES.md
+scripts/smoke.mjs kiểm thử E2E
+```
+
+Muốn thêm hoặc sửa bài học, xem [docs/CURRICULUM_RULES.md](docs/CURRICULUM_RULES.md).
