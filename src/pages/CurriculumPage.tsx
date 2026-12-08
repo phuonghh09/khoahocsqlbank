@@ -27,7 +27,7 @@ export default function CurriculumPage() {
     <div>
       <PageHeader
         eyebrow="Giáo trình"
-        title="Lộ trình SQL bài bản cho nghiệp vụ ngân hàng"
+        title="Lộ trình SQL cơ bản cho nghiệp vụ ngân hàng"
         description={`${COURSE_STATS.levels} cấp độ, ${COURSE_STATS.chapters} chương, khoảng ${COURSE_STATS.hours} giờ học, dành cho người mới bắt đầu. Học theo thứ tự được khuyến nghị, nhưng bạn có thể mở bất kỳ chương nào.`}
         actions={
           <button type="button" className="btn-secondary" onClick={() => setOpen(Object.fromEntries(LEVELS.map((l) => [l.id, !allOpen])))}>
