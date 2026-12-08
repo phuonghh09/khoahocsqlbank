@@ -8,7 +8,7 @@ Nhân viên ngân hàng **chưa từng học CSDL/SQL**. Do đó:
 
 - Viết bằng tiếng Việt, câu ngắn, ví dụ lấy từ nghiệp vụ ngân hàng.
 - Thuật ngữ tiếng Anh được giải thích ngay lần đầu xuất hiện, ví dụ: **KYC (Know Your Customer – Định danh khách hàng)**.
-- Mỗi chương chỉ dùng kiến thức của các chương trước. Level 04 (thực hành ngân hàng) không giới thiệu cú pháp mới.
+- Mỗi chương chỉ dùng kiến thức của các chương trước. Level 04 (thực hành ngân hàng) không giới thiệu cú pháp mới. Level 05 (nâng cao và làm việc an toàn) giới thiệu truy vấn con, CTE, hàm cửa sổ, VIEW, DML/transaction theo thứ tự ch21 → ch25; ch26 (dùng AI) là chương tổng kết, chỉ dùng kiến thức đã học.
 - Không đưa các chủ đề nâng cao như CTE, window function, index hay quản trị database vào khóa học.
 
 ## Cấu trúc bắt buộc của một chương (12 phần)

@@ -34,7 +34,7 @@ const lesson: Lesson = {
     CODE("SELECT customer_id,\n       '[' || full_name || ']'       AS ten_goc,\n       '[' || TRIM(full_name) || ']' AS ten_da_trim\nFROM CUSTOMERS\nWHERE full_name <> TRIM(full_name)\nLIMIT 5;", 'Tìm tên có khoảng trắng thừa'),
     C('warning', 'Trong SQLite, `UPPER/LOWER` mặc định **chỉ chuyển chữ Latin không dấu**. `UPPER(\'bùi hữu hùng\')` cho `BùI HữU HùNG` – các chữ có dấu không đổi. Hệ quản trị khác (SQL Server, Oracle, PostgreSQL) xử lý tiếng Việt tốt hơn. Vì vậy trong bài này, ta dùng UPPER chủ yếu để so sánh nhất quán.', 'Giới hạn với tiếng Việt có dấu'),
     H('Che dữ liệu (masking)'),
-    P('**Masking** là thay một phần dữ liệu nhạy cảm bằng ký tự che như `*`, chỉ để lại phần đủ để nhận diện. Ví dụ số tài khoản `TK00000123` → `TK****0123`. Đây là kỹ thuật bảo vệ dữ liệu cơ bản khi chia sẻ báo cáo (Chương 28).'),
+    P('**Masking** là thay một phần dữ liệu nhạy cảm bằng ký tự che như `*`, chỉ để lại phần đủ để nhận diện. Ví dụ số tài khoản `TK00000123` → `TK****0123`. Đây là kỹ thuật bảo vệ dữ liệu cơ bản khi chia sẻ báo cáo (Chương 24).'),
     C('bank', 'Trong BANK_DEMO, số giấy tờ (`id_number_masked`) và số điện thoại (`phone_masked`) đã được che sẵn để mô phỏng việc tối thiểu dữ liệu nhạy cảm.', 'Dữ liệu đã che'),
   ],
   syntax: {
@@ -86,7 +86,7 @@ FROM ten_bang;`,
     steps: [
       { instruction: 'Tìm các tên viết thường toàn bộ hoặc có khoảng trắng thừa.', sql: "SELECT customer_id, '[' || full_name || ']' AS ten\nFROM CUSTOMERS\nWHERE full_name = LOWER(full_name)\n   OR full_name <> TRIM(full_name);", explain: 'Đặt tên trong `[ ]` để nhìn rõ khoảng trắng hai đầu.' },
       { instruction: 'Bỏ khoảng trắng thừa và đo độ dài trước/sau.', sql: "SELECT customer_id,\n       LENGTH(full_name)       AS do_dai_goc,\n       LENGTH(TRIM(full_name)) AS do_dai_moi\nFROM CUSTOMERS\nWHERE full_name <> TRIM(full_name);", explain: 'Mỗi tên dư 3 ký tự khoảng trắng.' },
-      { instruction: 'Tạo khóa so sánh chuẩn hóa.', sql: "SELECT customer_id, full_name,\n       UPPER(TRIM(full_name)) AS khoa_so_sanh\nFROM CUSTOMERS\nLIMIT 10;", explain: 'Khóa chuẩn hóa này sẽ được dùng để tìm hồ sơ trùng ở Chương 22.' },
+      { instruction: 'Tạo khóa so sánh chuẩn hóa.', sql: "SELECT customer_id, full_name,\n       UPPER(TRIM(full_name)) AS khoa_so_sanh\nFROM CUSTOMERS\nLIMIT 10;", explain: 'Khóa chuẩn hóa này sẽ được dùng để tìm hồ sơ trùng ở Chương 16.' },
     ],
   },
   exercises: exercises(id, [

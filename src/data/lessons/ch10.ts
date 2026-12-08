@@ -84,7 +84,7 @@ JULIANDAY(ngay_2) - JULIANDAY(ngay_1)   -- số ngày chênh lệch`,
   guided: {
     intro: 'Lọc giao dịch theo các khoảng thời gian thường gặp trong báo cáo.',
     steps: [
-      { instruction: 'Giao dịch của một ngày cụ thể bằng hàm DATE.', sql: "SELECT txn_id, txn_time, amount\nFROM TRANSACTIONS\nWHERE DATE(txn_time) = '2025-12-24';", explain: 'Dễ đọc, nhưng hàm bọc quanh cột có thể làm chậm truy vấn trên bảng lớn (Chương 21).' },
+      { instruction: 'Giao dịch của một ngày cụ thể bằng hàm DATE.', sql: "SELECT txn_id, txn_time, amount\nFROM TRANSACTIONS\nWHERE DATE(txn_time) = '2025-12-24';", explain: 'Dễ đọc, nhưng hàm bọc quanh cột có thể làm chậm truy vấn trên bảng lớn vì DBMS khó dùng index của cột đó.' },
       { instruction: 'Cách viết tương đương dùng khoảng nửa mở.', sql: "SELECT txn_id, txn_time, amount\nFROM TRANSACTIONS\nWHERE txn_time >= '2025-12-24' AND txn_time < '2025-12-25';", explain: 'Cùng kết quả, và có thể tận dụng index trên `txn_time`.' },
       { instruction: 'Giao dịch của quý 4/2025, theo kỳ tháng.', sql: "SELECT txn_id, STRFTIME('%Y-%m', txn_time) AS ky, amount\nFROM TRANSACTIONS\nWHERE txn_time >= '2025-10-01' AND txn_time < '2026-01-01'\nLIMIT 20;", explain: 'Cột `ky` là chuỗi `2025-10`, `2025-11`, `2025-12` – dùng để nhóm theo tháng.' },
     ],

@@ -13,8 +13,13 @@ const FILE = new URL('../dist/index.html', import.meta.url)
 const REMOTE = process.env.E2E_URL?.replace(/[#/]+$/, '')
 if (!REMOTE && !existsSync(FILE)) throw new Error('Chưa có dist/index.html – hãy chạy npm run build trước.')
 const BASE = REMOTE ? REMOTE + '/#' : pathToFileURL(FILE.pathname).href + '#'
-const CHAPTER_IDS = Array.from({ length: 20 }, (_, i) => `ch${String(i + 1).padStart(2, '0')}`)
-const LEVEL_IDS = ['L01', 'L02', 'L03', 'L04']
+// Quy mô khóa học (khớp src/data/outline.ts). Đổi giáo trình thì sửa ở đây.
+const N_CH = 26
+const LEVEL_IDS = ['L01', 'L02', 'L03', 'L04', 'L05']
+const N_EX = N_CH * 3 // 3 bài tập mỗi chương
+const N_FINAL = LEVEL_IDS.length * 6 // 2 câu tổng hợp + 4 câu chương mỗi cấp độ
+const N_SAMPLES = 14
+const CHAPTER_IDS = Array.from({ length: N_CH }, (_, i) => `ch${String(i + 1).padStart(2, '0')}`)
 
 const errors = []
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] })
@@ -121,7 +126,7 @@ try {
     await open('/exercises')
     await waitText('Chương 20')
     const all = await countLinks('#/exercises/ch')
-    assert(all === 60, `Tổng số bài tập hiển thị = ${all}, kỳ vọng 60`)
+    assert(all === N_EX, `Tổng số bài tập hiển thị = ${all}, kỳ vọng ${N_EX}`)
     await page.select('#ex-level', 'L04')
     await new Promise((r) => setTimeout(r, 300))
     const l4 = await page.evaluate(() => [...document.querySelectorAll('a[href^="#/exercises/ch"]')].map((a) => a.getAttribute('href').slice(13, 17)))
@@ -130,13 +135,13 @@ try {
     await clickBtn('Thử thách', { within: '[aria-label="Lọc theo độ khó"]' })
     await new Promise((r) => setTimeout(r, 300))
     const ch = await countLinks('#/exercises/ch')
-    assert(ch === 20, `Lọc "Thử thách" ra ${ch} bài, kỳ vọng 20`)
+    assert(ch === N_CH, `Lọc "Thử thách" ra ${ch} bài, kỳ vọng ${N_CH}`)
     await clickBtn('Mọi độ khó')
     await clickBtn('Đã đạt', { within: '[aria-label="Lọc theo trạng thái"]' })
     await new Promise((r) => setTimeout(r, 300))
     const passed = await countLinks('#/exercises/ch')
     assert(passed === 0, `Lọc "Đã đạt" khi chưa làm ra ${passed} bài`)
-    return '60 bài; Level 04 = 15; Thử thách = 20; Đã đạt = 0'
+    return `${N_EX} bài; Level 04 = 15; Thử thách = ${N_CH}; Đã đạt = 0`
   })
 
   await check('Bài tập – Chạy thử, Gợi ý, trả lời sai, lỗi cú pháp, Làm lại (ch07-e1)', async () => {
@@ -158,7 +163,7 @@ try {
   })
 
   const exFails = []
-  await check('Bài tập – chấm đạt cả 60 bài qua giao diện (dùng lời giải hiển thị trên trang)', async () => {
+  await check(`Bài tập – chấm đạt cả ${N_EX} bài qua giao diện (dùng lời giải hiển thị trên trang)`, async () => {
     let n = 0
     for (const ch of CHAPTER_IDS) {
       for (const e of [1, 2, 3]) {
@@ -192,7 +197,7 @@ try {
       }
     }
     assert(exFails.length === 0, exFails.join(' | '))
-    return `${n}/60 bài đạt`
+    return `${n}/${N_EX} bài đạt`
   })
 
   await check('Bài tập – bộ lọc trạng thái sau khi làm', async () => {
@@ -204,12 +209,12 @@ try {
     await clickBtn('Chưa đạt', { within: '[aria-label="Lọc theo trạng thái"]' })
     await new Promise((r) => setTimeout(r, 300))
     const todo = await countLinks('#/exercises/ch')
-    assert(passed === 60 && todo === 0, `Đã đạt = ${passed}, Chưa đạt = ${todo}`)
-    return 'Đã đạt = 60, Chưa đạt = 0'
+    assert(passed === N_EX && todo === 0, `Đã đạt = ${passed}, Chưa đạt = ${todo}`)
+    return `Đã đạt = ${N_EX}, Chưa đạt = 0`
   })
 
   /* -------------------------------- Quiz -------------------------------- */
-  await check('Quiz – làm đúng 100% cả 20 bài kiểm tra nhanh của chương', async () => {
+  await check(`Quiz – làm đúng 100% cả ${N_CH} bài kiểm tra nhanh của chương`, async () => {
     let total = 0
     for (const ch of CHAPTER_IDS) {
       await open(`/quiz/${ch}`)
@@ -231,7 +236,7 @@ try {
     await waitText('Chưa đạt ngưỡng 70%')
   })
 
-  await check('Kiểm tra cấp độ – đạt 100% cả 4 level', async () => {
+  await check(`Kiểm tra cấp độ – đạt 100% cả ${LEVEL_IDS.length} level`, async () => {
     const sizes = []
     for (const l of LEVEL_IDS) {
       await open(`/quiz/level-${l}`)
@@ -241,16 +246,16 @@ try {
     return `số câu: ${sizes.join(', ')}`
   })
 
-  await check('Bài đánh giá cuối khóa – 24 câu, đạt 100%', async () => {
+  await check(`Bài đánh giá cuối khóa – ${N_FINAL} câu, đạt 100%`, async () => {
     await open('/quiz/final-exam')
     const n = await solveQuizPerfectly()
-    assert(n === 24, `Bài cuối khóa có ${n} câu, kỳ vọng 24`)
+    assert(n === N_FINAL, `Bài cuối khóa có ${n} câu, kỳ vọng ${N_FINAL}`)
     await waitText('Chúc mừng, bạn đã đạt!')
   })
 
   /* ------------------------------- Bài học ------------------------------ */
   const lessonFails = []
-  await check('Bài học – 20 chương: mọi ví dụ tự chạy không lỗi, đánh dấu hoàn thành', async () => {
+  await check(`Bài học – ${N_CH} chương: mọi ví dụ tự chạy không lỗi, đánh dấu hoàn thành`, async () => {
     let examples = 0
     for (const ch of CHAPTER_IDS) {
       try {
@@ -304,21 +309,21 @@ try {
     return `${ids.length} mục`
   })
 
-  await check('Tiến độ – điểm tổng hợp 100/100, 20/20 chương', async () => {
+  await check(`Tiến độ – điểm tổng hợp 100/100, ${N_CH}/${N_CH} chương`, async () => {
     await open('/progress')
     await waitText('Điểm tổng hợp')
     const t = await text()
     assert(/Điểm tổng hợp\s*100\s*\/100/i.test(t), 'Điểm tổng hợp không phải 100: ' + (t.match(/Điểm tổng hợp[\s\S]{0,30}/i) ?? [''])[0].replace(/\s+/g, ' '))
-    assert(/Hoàn thành chương\s*20\/20/i.test(t), 'Không hiển thị 20/20 chương')
+    assert(new RegExp(`Hoàn thành chương\\s*${N_CH}\\/${N_CH}`, 'i').test(t), `Không hiển thị ${N_CH}/${N_CH} chương`)
   })
 
-  await check('Dashboard – hoàn thành 20 chương, quiz TB 100%, 60 bài tập đạt', async () => {
+  await check(`Dashboard – hoàn thành ${N_CH} chương, quiz TB 100%, ${N_EX} bài tập đạt`, async () => {
     await open('/')
-    await waitText('Bạn đã hoàn thành toàn bộ 20 chương!')
+    await waitText(`Bạn đã hoàn thành toàn bộ ${N_CH} chương!`)
     const t = await text()
     assert(/Điểm quiz TB\s*100%/i.test(t), 'Điểm quiz TB không phải 100%')
-    assert(/Bài tập đạt\s*60/i.test(t), 'Bài tập đạt không phải 60')
-    assert(t.includes('trên tổng số 60 bài tập chương'), 'Sai tổng số bài tập')
+    assert(new RegExp(`Bài tập đạt\\s*${N_EX}`, 'i').test(t), `Bài tập đạt không phải ${N_EX}`)
+    assert(t.includes(`trên tổng số ${N_EX} bài tập chương`), 'Sai tổng số bài tập')
   })
 
   await check('Giáo trình – trạng thái hoàn thành và điểm kiểm tra cấp độ', async () => {
@@ -329,7 +334,7 @@ try {
     const t = await text()
     const best = (t.match(/Cao nhất/g) ?? []).length
     assert(best >= 4, `Chỉ thấy ${best} điểm "Cao nhất" của kiểm tra cấp độ`)
-    assert(t.includes('Điểm cao nhất 24/24'), 'Không thấy điểm bài cuối khóa 24/24')
+    assert(t.includes(`Điểm cao nhất ${N_FINAL}/${N_FINAL}`), `Không thấy điểm bài cuối khóa ${N_FINAL}/${N_FINAL}`)
   })
 
   /* ------------------------------ Thuật ngữ ----------------------------- */
@@ -362,10 +367,10 @@ try {
     await page.waitForFunction(() => /so_dong[\s\S]*1\.?500/.test(document.body.innerText), { timeout: 10000 })
   })
 
-  await check('Playground – tab Truy vấn mẫu: chọn và chạy cả 12 truy vấn', async () => {
+  await check(`Playground – tab Truy vấn mẫu: chọn và chạy cả ${N_SAMPLES} truy vấn`, async () => {
     await clickBtn('Truy vấn mẫu')
     const titles = await page.evaluate(() => [...document.querySelectorAll('[role=tablist] ~ div ul li button')].map((b) => b.querySelector('div.text-sm')?.textContent ?? ''))
-    assert(titles.length === 12, `Có ${titles.length} truy vấn mẫu`)
+    assert(titles.length === N_SAMPLES, `Có ${titles.length} truy vấn mẫu`)
     for (let i = 0; i < titles.length; i++) {
       await clickBtn('Xóa', { exact: true })
       await waitEditor("t === ''", 'Clear không xóa trình soạn')
@@ -377,7 +382,7 @@ try {
       const t = await text()
       if (!t.includes('Thành công')) throw new Error(`Truy vấn mẫu "${titles[i]}" lỗi`)
     }
-    return '12/12 chạy thành công'
+    return `${N_SAMPLES}/${N_SAMPLES} chạy thành công`
   })
 
   await check('Playground – lệnh sửa dữ liệu: hộp xác nhận (Hủy / Vẫn chạy), cảnh báo, Khôi phục dữ liệu', async () => {
@@ -514,7 +519,7 @@ try {
     await open('/progress')
     await waitText('Điểm tổng hợp')
     const t = await text()
-    assert(/Điểm tổng hợp\s*0\s*\/100/i.test(t) && /Hoàn thành chương\s*0\/20/i.test(t), 'Tiến độ chưa về 0')
+    assert(/Điểm tổng hợp\s*0\s*\/100/i.test(t) && new RegExp(`Hoàn thành chương\\s*0\\/${N_CH}`, 'i').test(t), 'Tiến độ chưa về 0')
     await open('/')
     await page.waitForSelector('#learner-name', { timeout: 10000 })
     assert((await page.$eval('#learner-name', (el) => el.value)) === '', 'Tên học viên chưa bị xóa')

@@ -37,7 +37,7 @@ const lesson: Lesson = {
       │
       ▼
  Bảng kết quả trả về cho bạn`, 'Vòng đời đơn giản hóa của một câu truy vấn'),
-    P('Bạn không cần can thiệp vào bước ③, nhưng hiểu nó giúp giải thích vì sao cùng một kết quả có thể chạy nhanh hoặc chậm (Chương 21).'),
+    P('Bạn không cần can thiệp vào bước ③, nhưng hiểu nó giúp giải thích vì sao cùng một kết quả có thể chạy nhanh hoặc chậm – đây là nền tảng của việc tối ưu truy vấn bằng index.'),
     H('Các nhóm lệnh SQL'),
     T(
       ['Nhóm', 'Tên đầy đủ', 'Lệnh tiêu biểu', 'Dùng để'],
@@ -106,7 +106,7 @@ LIMIT so_dong;                -- 7. giới hạn`,
       title: 'Xem DBMS định thực hiện truy vấn thế nào',
       description: '`EXPLAIN QUERY PLAN` (riêng SQLite) cho biết bước tối ưu hóa đã chọn cách đọc dữ liệu nào.',
       sql: "EXPLAIN QUERY PLAN\nSELECT * FROM CUSTOMERS WHERE customer_id = 13;",
-      explanation: 'Dòng kết quả chứa `SEARCH CUSTOMERS USING INTEGER PRIMARY KEY` – DBMS tìm thẳng tới dòng theo khóa chính thay vì đọc cả 1.000 dòng. Chương 21 sẽ đi sâu hơn.',
+      explanation: 'Dòng kết quả chứa `SEARCH CUSTOMERS USING INTEGER PRIMARY KEY` – DBMS tìm thẳng tới dòng theo khóa chính thay vì đọc cả 1.000 dòng. Đây là cách index giúp truy vấn nhanh hơn trên bảng lớn.',
     },
   ],
   guided: {

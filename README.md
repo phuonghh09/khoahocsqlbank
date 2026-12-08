@@ -2,11 +2,12 @@
 
 Khóa học SQL tương tác bằng tiếng Việt dành cho **nhân viên ngân hàng mới bắt đầu** – chưa biết gì về cơ sở dữ liệu (CSDL) và SQL. Học viên đọc bài, chạy SQL thật ngay trong trình duyệt trên database giả lập **BANK_DEMO**, làm bài tập được chấm tự động và các bài kiểm tra.
 
-- **4 cấp độ · 20 chương · khoảng 34 giờ học**, kèm bài kiểm tra từng cấp độ và bài đánh giá cuối khóa
+- **5 cấp độ · 26 chương · khoảng 46 giờ học**, kèm bài kiểm tra từng cấp độ và bài đánh giá cuối khóa
   1. Nền tảng CSDL (ch01–05)
   2. SQL căn bản (ch06–11)
   3. Tổng hợp và kết hợp bảng (ch12–15)
   4. Thực hành dữ liệu ngân hàng (ch16–20)
+  5. SQL nâng cao và làm việc an toàn với dữ liệu (ch21–26): truy vấn con, CTE, hàm cửa sổ, bảo mật dữ liệu, thêm/sửa/xóa và transaction, dùng AI hỗ trợ viết SQL an toàn
 - Mỗi chương gồm: mục tiêu, tình huống, khái niệm, cú pháp, ví dụ chạy được, thực hành có hướng dẫn, 3 bài tập (cơ bản → thử thách), lỗi thường gặp, quiz, tóm tắt và thuật ngữ.
 - Toàn bộ ứng dụng là **1 file HTML**: không có máy chủ, không cần API key, không cần tài khoản.
 
@@ -42,7 +43,7 @@ npm run dev        # mở http://localhost:5173
 npm test           # kiểm tra nội dung: mọi ví dụ/lời giải SQL chạy được, tự chấm đạt, đủ cấu trúc
 npm run build      # kiểm tra kiểu TypeScript + build bản production vào dist/
 npm run smoke      # kiểm thử nhanh (~10 giây): mở bản build bằng Chrome, duyệt các trang chính
-npm run e2e        # kiểm thử đầy đủ (~2,5 phút): làm hết 60 bài tập, mọi quiz/kiểm tra, 20 bài học, Playground, Cài đặt…
+npm run e2e        # kiểm thử đầy đủ (~2,5 phút): làm hết 78 bài tập, mọi quiz/kiểm tra, 26 bài học, Playground, Cài đặt…
 ```
 
 `npm run smoke` và `npm run e2e` mở trực tiếp file `dist/index.html` (file://) bằng Google Chrome trên máy, nên cần chạy `npm run build` trước. Nếu Chrome không nằm ở vị trí mặc định của macOS, đặt biến `CHROME_PATH`.
@@ -69,7 +70,7 @@ src/
   features/       playground (SQLite worker, chấm bài), quiz, progress, lessons
   data/
     bank-demo/    schema + bộ sinh dữ liệu BANK_DEMO
-    lessons/      ch01.ts … ch20.ts – nội dung từng chương
+    lessons/      ch01.ts … ch26.ts – nội dung từng chương
     outline.ts    danh sách cấp độ, chương
 docs/             ARCHITECTURE.md, CURRICULUM_RULES.md
 scripts/          smoke.mjs (kiểm thử nhanh), e2e.mjs (kiểm thử đầy đủ)

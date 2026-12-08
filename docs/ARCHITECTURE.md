@@ -37,8 +37,8 @@ src/
 │   └── progress/   # Store tiến độ + tính điểm theo trọng số
 ├── data/
 │   ├── bank-demo/  # Schema + bộ sinh dữ liệu tất định (seed cố định)
-│   ├── lessons/    # ch01.ts … ch20.ts — nội dung từng chương
-│   ├── outline.ts  # 4 cấp độ, 20 chương cho người mới bắt đầu (metadata nhẹ)
+│   ├── lessons/    # ch01.ts … ch26.ts — nội dung từng chương
+│   ├── outline.ts  # 5 cấp độ, 26 chương cho người mới bắt đầu (metadata nhẹ)
 │   ├── glossary.ts, sampleQueries.ts, levelTests.ts
 ├── types/          # Kiểu dữ liệu Lesson, Exercise, Quiz, Progress, Schema
 └── styles/
@@ -76,7 +76,9 @@ Worker được nhúng inline (`?worker&inline`, định dạng classic/iife –
 
 ## 7. Điểm số
 
-Tỷ trọng: Quiz 20% · Bài tập Level 01–03 40% · Thực hành nghiệp vụ ngân hàng (bài tập Level 04) 40%. Khóa học không có dự án cuối khóa.
+Tỷ trọng: Quiz 20% · Bài tập Level 01–03 và Level 05 40% · Thực hành nghiệp vụ ngân hàng (bài tập Level 04) 40%. Khóa học không có dự án cuối khóa.
+
+Level 05 (SQL nâng cao và làm việc an toàn với dữ liệu) đặt **sau** Level 04 để không phải đánh số lại chương 16–20 (tiến độ học lưu theo mã chương `chXX`). Các chương Level 04 chỉ dùng kiến thức ch01–15.
 
 ## 8. Quy ước nội dung
 

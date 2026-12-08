@@ -51,4 +51,18 @@ export const LEVEL_TESTS: LevelTest[] = [
       q('L04-x6', 'Đối soát (reconciliation) trong báo cáo kiểm soát là:', ['Xóa chênh lệch', 'So khớp số liệu giữa hai nguồn để tìm chênh lệch', 'Sắp xếp dữ liệu', 'Sao lưu dữ liệu'], 1, 'Ví dụ: so tổng trả nợ theo REPAYMENTS với biến động dư nợ.'),
     ],
   },
+  {
+    levelId: 'L05',
+    passScore: 70,
+    extraQuestions: [
+      q('L05-x1', 'Muốn tìm khách hàng **chưa có** khoản vay, cách an toàn nhất khi cột so sánh có thể chứa NULL là:', ['WHERE customer_id NOT IN (SELECT customer_id FROM LOANS)', 'WHERE NOT EXISTS (SELECT 1 FROM LOANS l WHERE l.customer_id = c.customer_id)', 'WHERE customer_id <> (SELECT customer_id FROM LOANS)', 'LEFT JOIN LOANS rồi COUNT(*)'], 1, 'NOT EXISTS không bị ảnh hưởng bởi NULL; NOT IN gặp NULL sẽ trả về rỗng.'),
+      q('L05-x2', 'Báo cáo theo chi nhánh cần cả tổng số dư (ACCOUNTS) và tổng dư nợ (LOANS). Cách viết đúng là:', ['JOIN cả ba bảng rồi SUM hai cột', 'Tổng hợp ACCOUNTS và LOANS riêng trong hai CTE theo branch_id, rồi LEFT JOIN vào BRANCHES', 'Dùng UNION ALL', 'Chỉ cần GROUP BY branch_id trên CUSTOMERS'], 1, 'Tổng hợp riêng từng bảng con tránh nhân bản số liệu (fan-out).'),
+      q('L05-x3', 'Để lấy 3 khoản vay dư nợ lớn nhất **của mỗi loại sản phẩm**, dùng:', ['ORDER BY outstanding_balance DESC LIMIT 3', 'ROW_NUMBER() OVER (PARTITION BY product_type ORDER BY outstanding_balance DESC, loan_id) trong CTE, rồi lọc rn <= 3', 'GROUP BY product_type HAVING COUNT(*) <= 3', 'MAX(outstanding_balance) GROUP BY product_type'], 1, 'Top N mỗi nhóm = ROW_NUMBER với PARTITION BY, lọc ở truy vấn ngoài.'),
+      q('L05-x4', 'Báo cáo tiền vào theo tháng cần cột "so với tháng trước". Hàm phù hợp là:', ['LEAD', 'LAG', 'RANK', 'COUNT'], 1, 'LAG lấy giá trị dòng trước theo thứ tự trong OVER.'),
+      q('L05-x5', 'Cán bộ chi nhánh cần xem báo cáo số dư. Cách cấp quyền phù hợp nguyên tắc quyền tối thiểu là:', ['GRANT ALL trên ACCOUNTS', 'GRANT SELECT trên một VIEW chỉ gồm cột cần thiết đã che, thông qua role', 'Gửi file xuất toàn bộ bảng CUSTOMERS', 'Cho dùng chung tài khoản quản trị'], 1, 'Chỉ đọc, chỉ cột cần thiết, đã che, cấp qua role.'),
+      q('L05-x6', 'Cách phòng chống SQL injection chuẩn trong ứng dụng là:', ['Tự xóa dấu nháy trong chuỗi người dùng nhập', 'Dùng truy vấn có tham số (parameterized query)', 'Giới hạn độ dài ô nhập', 'Dùng SELECT * thay vì liệt kê cột'], 1, 'Dữ liệu được gửi riêng, database không bao giờ coi nó là một phần câu lệnh.'),
+      q('L05-x7', 'Lệnh chuyển khoản gồm trừ tiền tài khoản A và cộng tiền tài khoản B nên được viết:', ['Thành hai lệnh chạy riêng, lệnh nào xong trước cũng được', 'Trong một transaction BEGIN … COMMIT, có thể ROLLBACK nếu một bước lỗi', 'Chỉ cần UPDATE tài khoản A', 'Bằng DELETE rồi INSERT lại'], 1, 'Atomicity: cả hai bước cùng thành công hoặc cùng bị hủy.'),
+      q('L05-x8', 'AI viết câu SQL báo cáo chạy không lỗi. Trước khi gửi báo cáo, việc cần làm là:', ['Gửi ngay vì không có lỗi', 'Đọc hiểu câu SQL và kiểm tra chéo: tổng các nhóm = tổng chung, tự tính một đối tượng mẫu', 'Dán kết quả vào AI để AI tự kiểm tra', 'Chạy lại lần nữa'], 1, 'Câu SQL sai số vẫn có thể chạy trơn tru; người dùng số liệu chịu trách nhiệm kiểm tra.'),
+    ],
+  },
 ]

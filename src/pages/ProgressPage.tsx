@@ -15,7 +15,7 @@ export default function ProgressPage() {
   const overall = overallProgress(chapters)
   const parts = [
     { label: 'Quiz theo chương', weight: WEIGHTS.quiz, value: score.quiz, note: `Điểm cao nhất của ${CHAPTERS.length} bài kiểm tra nhanh` },
-    { label: 'Bài tập theo chương', weight: WEIGHTS.exercises, value: score.exercises, note: 'Bài tập Level 01–03' },
+    { label: 'Bài tập theo chương', weight: WEIGHTS.exercises, value: score.exercises, note: 'Bài tập Level 01–03 và Level 05' },
     { label: 'Thực hành nghiệp vụ ngân hàng', weight: WEIGHTS.banking, value: score.banking, note: 'Bài tập Level 04' },
   ]
 

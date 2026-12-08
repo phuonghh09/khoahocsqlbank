@@ -37,7 +37,7 @@ const lesson: Lesson = {
     ),
     H('Nhân bản dữ liệu khi JOIN 1-n'),
     P('Một khách hàng có 3 tài khoản → JOIN CUSTOMERS với ACCOUNTS cho 3 dòng của khách hàng đó. Nếu tiếp tục JOIN với LOANS (khách có 2 khoản vay) → 3 × 2 = **6 dòng**, và `SUM(balance)` sẽ bị **nhân đôi**!'),
-    C('warning', 'Khi JOIN một bảng với **hai bảng con khác nhau** (ACCOUNTS và LOANS cùng thuộc CUSTOMERS) rồi SUM, kết quả gần như chắc chắn sai. Cách đúng: tổng hợp từng bảng con riêng (subquery/CTE – Chương 16, 17) rồi mới JOIN.', 'Bẫy fan-out'),
+    C('warning', 'Khi JOIN một bảng với **hai bảng con khác nhau** (ACCOUNTS và LOANS cùng thuộc CUSTOMERS) rồi SUM, kết quả gần như chắc chắn sai. Cách đúng: tổng hợp từng bảng con riêng (subquery/CTE – Chương 21, 22) rồi mới JOIN.', 'Bẫy fan-out'),
     L([
       'Luôn tự hỏi: *quan hệ giữa hai bảng là 1-1 hay 1-n?* Kết quả có bao nhiêu dòng là hợp lý?',
       'Kiểm tra bằng `COUNT(*)` trước và sau khi JOIN.',

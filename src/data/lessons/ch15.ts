@@ -37,7 +37,7 @@ const lesson: Lesson = {
     H('UNION hay UNION ALL?'),
     P('`UNION` phải sắp xếp/so sánh để loại trùng nên tốn công hơn. Khi biết chắc các phần không trùng (ví dụ ghép số liệu tháng 11 và tháng 12), hoặc **cần giữ** các dòng trùng để cộng dồn, hãy dùng `UNION ALL`.'),
     C('tip', 'Toán tử tập hợp so sánh **toàn bộ dòng**. `SELECT customer_id, account_type ... INTERSECT ...` so sánh cặp (khách hàng, loại TK), không chỉ customer_id.', 'So sánh cả dòng'),
-    C('bank', 'EXCEPT rất hữu ích khi **đối soát**: danh sách A (hệ thống nguồn) EXCEPT danh sách B (hệ thống đích) cho các bản ghi bị thiếu; đảo chiều để tìm bản ghi thừa (Chương 26).', 'Ứng dụng đối soát'),
+    C('bank', 'EXCEPT rất hữu ích khi **đối soát**: danh sách A (hệ thống nguồn) EXCEPT danh sách B (hệ thống đích) cho các bản ghi bị thiếu; đảo chiều để tìm bản ghi thừa (Chương 20).', 'Ứng dụng đối soát'),
   ],
   syntax: {
     code: `SELECT cot1, cot2 FROM bang_a WHERE ...

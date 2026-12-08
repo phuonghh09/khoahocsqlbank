@@ -41,6 +41,16 @@ export const LEVELS: Level[] = [
     color: 'rose',
     chapterIds: ['ch16', 'ch17', 'ch18', 'ch19', 'ch20'],
   },
+  {
+    id: 'L05',
+    number: 5,
+    title: 'SQL nâng cao và làm việc an toàn với dữ liệu',
+    subtitle: 'Advanced SQL & Safe Data Practice',
+    goal: 'Viết truy vấn nhiều bước bằng truy vấn con, CTE, hàm cửa sổ; thay đổi dữ liệu an toàn bằng transaction; bảo mật dữ liệu và dùng AI hỗ trợ viết SQL có kiểm soát.',
+    durationHours: 12,
+    color: 'amber',
+    chapterIds: ['ch21', 'ch22', 'ch23', 'ch24', 'ch25', 'ch26'],
+  },
 ]
 
 const c = (number: number, levelId: string, title: string, summary: string, durationMin: number, hasSqlPractice = true): ChapterMeta => ({
@@ -74,6 +84,12 @@ export const CHAPTERS: ChapterMeta[] = [
   c(18, 'L04', 'Giao dịch', 'Ghi nợ/ghi có, kênh, trạng thái, giao dịch đảo và dòng tiền ròng.', 120),
   c(19, 'L04', 'Khoản vay và trả nợ', 'Dư nợ, kỳ hạn, ngày đến hạn, DPD và phân loại tình trạng khoản vay (minh họa).', 120),
   c(20, 'L04', 'Báo cáo kiểm soát và đối soát', 'Giao dịch giá trị lớn, mẫu bất thường minh họa, đối chiếu dữ liệu.', 110),
+  c(21, 'L05', 'Truy vấn con (Subquery)', 'Truy vấn lồng trong WHERE, FROM, SELECT; IN, EXISTS và bẫy NOT IN với NULL.', 120),
+  c(22, 'L05', 'CTE – mệnh đề WITH', 'Chia truy vấn phức tạp thành các bước có tên, nhiều CTE và CTE đệ quy tạo lịch tháng.', 110),
+  c(23, 'L05', 'Hàm cửa sổ (Window functions)', 'OVER, PARTITION BY, ROW_NUMBER, RANK, DENSE_RANK, LAG và lũy kế bằng SUM OVER.', 130),
+  c(24, 'L05', 'Bảo mật dữ liệu', 'Dữ liệu nhạy cảm, quyền tối thiểu, VIEW và che dữ liệu, SQL injection và truy vấn có tham số.', 100),
+  c(25, 'L05', 'Thêm, sửa, xóa dữ liệu và transaction', 'INSERT, UPDATE, DELETE an toàn; BEGIN, COMMIT, ROLLBACK và bốn tính chất ACID qua ví dụ chuyển khoản.', 110),
+  c(26, 'L05', 'Dùng AI hỗ trợ viết SQL an toàn', 'Mô tả yêu cầu cho AI, thông tin được và không được chia sẻ, kiểm tra và đối chiếu câu SQL do AI viết.', 100),
 ]
 
 /** Con số tổng quan hiển thị trên giao diện – luôn tính từ outline, không gõ cố định. */
