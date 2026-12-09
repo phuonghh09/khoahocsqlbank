@@ -65,4 +65,18 @@ export const LEVEL_TESTS: LevelTest[] = [
       q('L05-x8', 'AI viết câu SQL báo cáo chạy không lỗi. Trước khi gửi báo cáo, việc cần làm là:', ['Gửi ngay vì không có lỗi', 'Đọc hiểu câu SQL và kiểm tra chéo: tổng các nhóm = tổng chung, tự tính một đối tượng mẫu', 'Dán kết quả vào AI để AI tự kiểm tra', 'Chạy lại lần nữa'], 1, 'Câu SQL sai số vẫn có thể chạy trơn tru; người dùng số liệu chịu trách nhiệm kiểm tra.'),
     ],
   },
+  {
+    levelId: 'L06',
+    passScore: 70,
+    extraQuestions: [
+      q('L06-x1', 'Trưởng phòng hỏi "số dư huy động tháng 11". Việc đầu tiên nên làm là:', ['Viết ngay câu SQL cộng ACCOUNTS.balance', 'Hỏi rõ: số dư cuối tháng hay bình quân, loại tiền nào, tính những tài khoản nào', 'Cộng tổng giao dịch CREDIT tháng 11', 'Lấy số liệu tháng 10 nhân hệ số'], 1, 'Cùng một câu hỏi có nhiều cách hiểu; làm rõ định nghĩa chỉ tiêu trước khi viết SQL.'),
+      q('L06-x2', 'Tổng số dư VND ngày 30/11 nên tính bằng:', ["SUM(balance) từ DAILY_BALANCES với balance_date = '2025-11-30', JOIN ACCOUNTS lọc currency = 'VND'", 'SUM(balance) của DAILY_BALANCES cả tháng 11', 'SUM(balance) của ACCOUNTS', 'AVG(balance) của tháng 11'], 0, 'Số dư cuối kỳ: đúng một ngày chốt, lọc loại tiền.'),
+      q('L06-x3', 'Số dư bình quân tháng 11 (30 ngày) của một chi nhánh bằng:', ['AVG(balance) các dòng tháng 11', 'Tổng số dư các ngày trong tháng 11 ÷ 30', 'Số dư ngày 30/11 ÷ 30', 'Số dư lớn nhất trong tháng'], 1, 'Cộng số dư mọi ngày rồi chia cho số ngày của tháng.'),
+      q('L06-x4', 'Tổng số dư VND bạn tính ra có phần lẻ ",59". Dấu hiệu này gợi ý lỗi gì?', ['Không có gì đáng lo', 'Có thể đã cộng lẫn số dư tài khoản USD', 'SQLite làm tròn sai', 'Thiếu ORDER BY'], 1, 'Số dư VND là số nguyên đồng; phần lẻ thập phân thường đến từ số dư ngoại tệ bị cộng thẳng.'),
+      q('L06-x5', 'Cách tự kiểm tra nhanh một báo cáo số dư theo chi nhánh là:', ['Chạy lại câu lệnh lần nữa', 'Cộng các chi nhánh và so với tổng toàn hàng tính riêng', 'Xem số dòng có chẵn không', 'Nhờ đồng nghiệp đoán thử'], 1, 'Tổng các nhóm phải bằng tổng chung; lệch là có dòng bị lọc mất hoặc bị nhân bản.'),
+      q('L06-x6', 'Đối chiếu số tự tính với số chi nhánh đã báo cáo, cách đúng là:', ['So tổng toàn hàng là đủ', 'Ghép từng dòng (chi nhánh × tháng × chỉ tiêu) bằng LEFT JOIN, lọc chênh lệch vượt dung sai', 'Sửa số của mình cho khớp với số chi nhánh', 'Dùng INNER JOIN để chỉ giữ dòng khớp'], 1, 'So từng dòng mới chỉ ra được chênh lệch ở đâu; LEFT JOIN không bỏ sót dòng chỉ có ở một bên.'),
+      q('L06-x7', 'Nhận script báo cáo tháng 11 cần chạy cho tháng 12. Ngoài ngày chốt và khoảng ngày, chỗ nào thường bị quên?', ['Tên bảng', 'Số ngày trong phép chia bình quân (30 → 31)', 'Từ khóa GROUP BY', 'Thứ tự các cột'], 1, 'Số ngày không trông giống ngày tháng nên rất dễ bị bỏ sót, làm số bình quân sai khoảng 3%.'),
+      q('L06-x8', "Trên bảng hàng trăm triệu dòng, điều kiện nào có thể dùng index trên cột ngày?", ["WHERE substr(balance_date, 1, 7) = '2025-12'", "WHERE balance_date >= '2025-12-01' AND balance_date < '2026-01-01'", "WHERE strftime('%m', balance_date) = '12'", "WHERE balance_date LIKE '%12%'"], 1, 'Điều kiện phải so sánh trực tiếp với cột; bọc cột trong hàm buộc database đọc toàn bộ bảng.'),
+    ],
+  },
 ]

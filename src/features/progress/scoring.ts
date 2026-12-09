@@ -13,7 +13,8 @@ export interface ScoreBreakdown {
   total: number // 0..100
 }
 
-const BANKING_LEVEL = 'L04'
+/** Bài tập thực hành nghiệp vụ ngân hàng: Level 04 và Level 06 (làm báo cáo thực tế). */
+const BANKING_LEVELS = ['L04', 'L06']
 
 export function computeScore(
   quizzes: Record<string, QuizRecord>,
@@ -26,8 +27,8 @@ export function computeScore(
 
   const passedIn = (chapterIds: string[]) =>
     Object.entries(exercises).filter(([id, r]) => r.status === 'passed' && chapterIds.includes(id.split('-')[0])).length
-  const bankingIds = CHAPTERS.filter((c) => c.levelId === BANKING_LEVEL).map((c) => c.id)
-  const otherIds = CHAPTERS.filter((c) => c.levelId !== BANKING_LEVEL).map((c) => c.id)
+  const bankingIds = CHAPTERS.filter((c) => BANKING_LEVELS.includes(c.levelId)).map((c) => c.id)
+  const otherIds = CHAPTERS.filter((c) => !BANKING_LEVELS.includes(c.levelId)).map((c) => c.id)
   const exercisesScore = passedIn(otherIds) / (otherIds.length * EXERCISES_PER_CHAPTER)
   const banking = passedIn(bankingIds) / (bankingIds.length * EXERCISES_PER_CHAPTER)
 

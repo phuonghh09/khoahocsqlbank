@@ -20,6 +20,7 @@ export interface RunnableTask {
   solution: string
   explanation: RT
   check: ExerciseCheck
+  starterSql?: string
 }
 
 interface Props {
@@ -29,11 +30,14 @@ interface Props {
   onRecord: (status: 'attempted' | 'passed' | 'viewed-solution', sql?: string) => void
 }
 
-const STARTER = (tables: string[]) => `-- Viết câu SQL của bạn tại đây\n-- Bảng liên quan: ${tables.join(', ')}\n`
+const STARTER = (task: RunnableTask) =>
+  task.starterSql
+    ? `-- Script cũ cần sửa (đã nạp sẵn). Sửa trực tiếp rồi bấm "Kiểm tra kết quả".\n${task.starterSql}\n`
+    : `-- Viết câu SQL của bạn tại đây\n-- Bảng liên quan: ${task.tables.join(', ')}\n`
 
 export function ExerciseRunner({ task, initialSql, status, onRecord }: Props) {
   const isSelf = task.check.mode === 'self'
-  const [sql, setSql] = useState(initialSql ?? (isSelf ? '' : STARTER(task.tables)))
+  const [sql, setSql] = useState(initialSql ?? (isSelf ? '' : STARTER(task)))
   const [busy, setBusy] = useState(false)
   const [run, setRun] = useState<ExecResult | null>(null)
   const [graded, setGraded] = useState<GradeResult | null>(null)
@@ -133,7 +137,7 @@ export function ExerciseRunner({ task, initialSql, status, onRecord }: Props) {
           <Eye className="size-4" /> Xem lời giải
         </button>
         {!isSelf && (
-          <button type="button" className="btn-ghost" onClick={() => { setSql(STARTER(task.tables)); setRun(null); setGraded(null) }}>
+          <button type="button" className="btn-ghost" onClick={() => { setSql(STARTER(task)); setRun(null); setGraded(null) }}>
             <RotateCcw className="size-4" /> Làm lại
           </button>
         )}

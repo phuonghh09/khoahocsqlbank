@@ -5,7 +5,7 @@
  * - Không dùng thông tin cá nhân thật: họ tên ghép ngẫu nhiên, định danh đều đã che.
  * - Chứa dữ liệu "bẩn" có chủ đích để dạy xử lý chất lượng dữ liệu.
  */
-import { REFERENCE_DATE } from './schema'
+import { DAILY_BALANCE_START, REFERENCE_DATE } from './schema'
 
 export const SEED = 20251231
 
@@ -18,7 +18,24 @@ export interface BankDemoData {
   transactions: Row[]
   loans: Row[]
   repayments: Row[]
+  dailyBalances: Row[]
+  branchReports: Row[]
 }
+
+/**
+ * Các sai sót CÓ CHỦ ĐÍCH trong BRANCH_REPORT_SUBMITTED (dùng cho ch29, ch31).
+ * Chi nhánh của lỗi USD được chọn theo dữ liệu (chi nhánh có tổng số dư USD lớn nhất); các lỗi khác cố định.
+ */
+export const REPORT_ERRORS = {
+  /** Cộng thẳng số dư USD vào tổng VND, không quy đổi. */
+  usdNotConverted: { month: '2025-12', metric: 'SO_DU_CUOI_THANG' },
+  /** Lấy số dư ngày 28/11 thay vì ngày cuối tháng 30/11. */
+  wrongCutoff: { branchId: 9, month: '2025-11', metric: 'SO_DU_CUOI_THANG', usedDate: '2025-11-28' },
+  /** Chia cho 30 ngày thay vì 31 ngày khi tính bình quân tháng 12. */
+  wrongDayCount: { branchId: 12, month: '2025-12', metric: 'SO_DU_BINH_QUAN', usedDays: 30 },
+  /** Đếm cả tài khoản số dư bằng 0. */
+  countedZero: { branchId: 4, month: '2025-10', metric: 'SO_TK_CO_SO_DU' },
+} as const
 
 function mulberry32(seed: number) {
   let a = seed >>> 0
@@ -460,7 +477,88 @@ export function generateBankDemo(seed = SEED): BankDemoData {
     loans.push([id, `LN${pad(id, 6)}`, c.id, branch, product, principal, outstanding, rate, term, app, disb, maturity, nextDue, closed, status])
   }
 
-  return { branches, customers, accounts, transactions, loans, repayments }
+  /* ------------------------- DAILY_BALANCES (Level 06) -------------------- */
+  // Không dùng rnd() ở đây: 5 bảng ở trên giữ nguyên, mọi con số trong các chương cũ không đổi.
+  // Số dư cuối ngày d = số dư ngày 31/12 − dòng tiền ròng của giao dịch sau ngày d (SUCCESS và REVERSED đều đã ghi sổ),
+  // cộng thêm "biến động khác" (lãi, phí, giao dịch nội bộ không có trong mẫu) vừa đủ để số dư không âm.
+  const START = parse(DAILY_BALANCE_START)
+  const N_DAYS = (REF - START) / DAY + 1
+  const days = Array.from({ length: N_DAYS }, (_, i) => iso(START + i * DAY))
+  const dayIndex = (s: string) => (parse(s) - START) / DAY
+  // dòng tiền ròng theo (tài khoản, chỉ số ngày) – chỉ cần các ngày trong quý 4
+  const netByAcc = new Map<number, Float64Array>()
+  for (const t of txns) {
+    if ((t.status !== 'SUCCESS' && t.status !== 'REVERSED') || t.ms < START) continue
+    const i = Math.floor((t.ms - START) / DAY)
+    let arr = netByAcc.get(t.account)
+    if (!arr) netByAcc.set(t.account, (arr = new Float64Array(N_DAYS)))
+    arr[i] += t.type === 'CREDIT' ? t.amount : -t.amount
+  }
+  const dailyBalances: Row[] = []
+  /** Số dư theo tài khoản, chỉ số ngày (NaN = ngày tài khoản chưa mở / đã đóng). */
+  const balOf = new Map<number, Float64Array>()
+  for (const a of accounts) {
+    const [accIdA, , , , , currency, endBalance, , open, close] = a as [number, string, number, number, string, string, number, number | null, string, string | null]
+    const first = Math.max(0, dayIndex(open))
+    const last = Math.min(N_DAYS - 1, close ? dayIndex(close) : N_DAYS - 1)
+    if (first > last) continue
+    const net = netByAcc.get(accIdA)
+    const bal = new Float64Array(N_DAYS).fill(NaN)
+    // đi lùi từ 31/12: số dư cuối ngày trước = số dư cuối ngày này − dòng tiền ròng trong ngày này
+    let running = endBalance
+    for (let i = N_DAYS - 1; i >= first; i--) {
+      if (i <= last) bal[i] = running
+      running -= net ? net[i] : 0
+    }
+    let extra = 0
+    for (let i = last; i >= first; i--) {
+      extra = Math.max(extra, -bal[i])
+      const v = bal[i] + extra
+      bal[i] = currency === 'USD' ? Math.round(v * 100) / 100 : Math.round(v)
+    }
+    for (let i = first; i <= last; i++) dailyBalances.push([accIdA, days[i], bal[i]])
+    balOf.set(accIdA, bal)
+  }
+
+  /* -------------------- BRANCH_REPORT_SUBMITTED (Level 06) ---------------- */
+  const months: [string, string, number][] = [
+    ['2025-10', '2025-10-31', 31],
+    ['2025-11', '2025-11-30', 30],
+    ['2025-12', '2025-12-31', 31],
+  ]
+  const at = (acc: number, day: number) => balOf.get(acc)?.[day] ?? NaN
+  const accMeta = accounts.map((a) => ({ id: a[0] as number, branch: a[3] as number, currency: a[5] as string }))
+  const byBranch = (list: typeof accMeta) => {
+    const m = new Map<number, number[]>()
+    for (const a of list) m.set(a.branch, [...(m.get(a.branch) ?? []), a.id])
+    return m
+  }
+  const vndByBranch = byBranch(accMeta.filter((a) => a.currency === 'VND'))
+  const usdByBranch = byBranch(accMeta.filter((a) => a.currency === 'USD'))
+  const sumAt = (branch: number, day: number, m = vndByBranch) => (m.get(branch) ?? []).reduce((s, id) => s + (at(id, day) || 0), 0)
+  const usdAt = (branch: number) => sumAt(branch, N_DAYS - 1, usdByBranch)
+  const reportBranches = [...vndByBranch.keys()].sort((x, y) => x - y)
+  const usdBranch = reportBranches.reduce((best, b) => (usdAt(b) > usdAt(best) ? b : best), reportBranches[0])
+  const E = REPORT_ERRORS
+  const branchReports: Row[] = []
+  for (const b of reportBranches) {
+    const ids = vndByBranch.get(b)!
+    for (const [month, endDate, dayCount] of months) {
+      const end = dayIndex(endDate)
+      let endTotal = sumAt(b, end)
+      let avgDays = dayCount
+      let positive = ids.filter((id) => at(id, end) > 0).length
+      if (b === usdBranch && month === E.usdNotConverted.month) endTotal += usdAt(b)
+      if (b === E.wrongCutoff.branchId && month === E.wrongCutoff.month) endTotal = sumAt(b, dayIndex(E.wrongCutoff.usedDate))
+      if (b === E.wrongDayCount.branchId && month === E.wrongDayCount.month) avgDays = E.wrongDayCount.usedDays
+      if (b === E.countedZero.branchId && month === E.countedZero.month) positive = ids.filter((id) => !Number.isNaN(at(id, end))).length
+      let total = 0
+      for (let d = end - dayCount + 1; d <= end; d++) total += sumAt(b, d)
+      branchReports.push([b, month, 'SO_DU_CUOI_THANG', Math.round(endTotal * 100) / 100], [b, month, 'SO_DU_BINH_QUAN', Math.round(total / avgDays)], [b, month, 'SO_TK_CO_SO_DU', positive])
+    }
+  }
+
+  return { branches, customers, accounts, transactions, loans, repayments, dailyBalances, branchReports }
 }
 
 /** Câu lệnh INSERT có tham số cho từng bảng (dùng chung cho trình duyệt và test). */
@@ -471,4 +569,6 @@ export const INSERT_SQL: Record<keyof BankDemoData, string> = {
   transactions: 'INSERT INTO TRANSACTIONS VALUES (?,?,?,?,?,?,?,?,?)',
   loans: 'INSERT INTO LOANS VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
   repayments: 'INSERT INTO REPAYMENTS VALUES (?,?,?,?,?,?,?,?)',
+  dailyBalances: 'INSERT INTO DAILY_BALANCES VALUES (?,?,?)',
+  branchReports: 'INSERT INTO BRANCH_REPORT_SUBMITTED VALUES (?,?,?,?)',
 }

@@ -12,6 +12,7 @@ const QuizHubPage = lazy(() => import('@/pages/QuizHubPage'))
 const QuizPage = lazy(() => import('@/pages/QuizPage'))
 const ProgressPage = lazy(() => import('@/pages/ProgressPage'))
 const GlossaryPage = lazy(() => import('@/pages/GlossaryPage'))
+const WorkplacePage = lazy(() => import('@/pages/WorkplacePage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
@@ -30,6 +31,7 @@ export function App() {
           <Route path="quiz/:quizKey" element={<QuizPage />} />
           <Route path="progress" element={<ProgressPage />} />
           <Route path="glossary" element={<GlossaryPage />} />
+          <Route path="workplace" element={<WorkplacePage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

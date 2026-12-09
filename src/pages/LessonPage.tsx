@@ -156,6 +156,9 @@ export default function LessonPage() {
                   ))}
                 </ul>
               )}
+              <Link to="/workplace" className="mt-2 inline-block text-sm font-medium text-brand-700 underline-offset-2 hover:underline dark:text-brand-300">
+                Xem bảng đối chiếu đầy đủ với Oracle và SQL Server →
+              </Link>
             </div>
           </div>
         </Section>

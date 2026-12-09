@@ -5,6 +5,7 @@ import { useProgress } from '@/features/progress/store'
 import { useSettings, type FontSize } from '@/features/progress/settings'
 import { db } from '@/features/playground/dbClient'
 import { DEFAULT_DRAFT, usePlaygroundDraft } from '@/features/playground/draft'
+import { DbmsSwitch } from '@/features/workplace/DbmsSwitch'
 
 export default function SettingsPage() {
   const { learnerName, setLearnerName, resetAll } = useProgress()
@@ -92,6 +93,11 @@ export default function SettingsPage() {
               </button>
             ))}
           </div>
+        </div>
+        <div>
+          <div className="mb-2 text-sm font-medium">Hệ quản trị ở trang Áp dụng vào công việc</div>
+          <DbmsSwitch />
+          <p className="mt-1.5 text-xs text-slate-500">Chọn hệ đơn vị bạn đang dùng để trang đối chiếu chỉ hiện cú pháp của hệ đó.</p>
         </div>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 accent-brand-600" checked={confirmMutations} onChange={(e) => setConfirmMutations(e.target.checked)} />

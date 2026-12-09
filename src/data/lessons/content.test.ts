@@ -116,6 +116,21 @@ describe('Chấm bài', () => {
       }
   })
 
+  it('script có sẵn (starterSql) chạy được nhưng không đạt', async () => {
+    const SQL = await initSqlJs()
+    await fresh()
+    const openFresh = () => new SQL.Database(pristine)
+    for (const l of lessons)
+      for (const e of l.exercises) {
+        if (!e.starterSql) continue
+        const db = openFresh()
+        const out = execute(db, e.starterSql)
+        db.close()
+        expect(out.error, `${e.id}: starterSql lỗi`).toBeUndefined()
+        expect(grade(openFresh, e.starterSql, e.solution, e.check).pass, `${e.id}: starterSql đã đạt sẵn`).toBe(false)
+      }
+  })
+
   it('phát hiện câu trả lời sai', async () => {
     const SQL = await initSqlJs()
     await fresh()

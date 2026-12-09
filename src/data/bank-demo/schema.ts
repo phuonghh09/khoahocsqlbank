@@ -89,7 +89,26 @@ CREATE TABLE REPAYMENTS (
   amount_paid     NUMERIC NOT NULL DEFAULT 0,
   status          TEXT    NOT NULL CHECK (status IN ('PAID','LATE','PARTIAL','MISSED'))
 );
+
+-- Level 06: số dư cuối ngày quý 4/2025 và số liệu chi nhánh đã báo cáo
+CREATE TABLE DAILY_BALANCES (
+  account_id    INTEGER NOT NULL REFERENCES ACCOUNTS(account_id),
+  balance_date  TEXT    NOT NULL,
+  balance       NUMERIC NOT NULL,
+  PRIMARY KEY (account_id, balance_date)
+) WITHOUT ROWID;
+
+CREATE TABLE BRANCH_REPORT_SUBMITTED (
+  branch_id     INTEGER NOT NULL REFERENCES BRANCHES(branch_id),
+  report_month  TEXT    NOT NULL,
+  metric        TEXT    NOT NULL CHECK (metric IN ('SO_DU_CUOI_THANG','SO_DU_BINH_QUAN','SO_TK_CO_SO_DU')),
+  value         NUMERIC NOT NULL,
+  PRIMARY KEY (branch_id, report_month, metric)
+);
 `
+
+/** Ngày đầu tiên có trong DAILY_BALANCES. */
+export const DAILY_BALANCE_START = '2025-10-01'
 
 const fk = (table: string, column: string) => ({ table, column })
 
@@ -194,6 +213,32 @@ export const TABLE_DOCS: TableInfo[] = [
       { name: 'amount_due', type: 'NUMERIC', pk: false, notNull: true, description: 'Số tiền phải trả kỳ này' },
       { name: 'amount_paid', type: 'NUMERIC', pk: false, notNull: true, description: 'Số tiền đã trả' },
       { name: 'status', type: 'TEXT', pk: false, notNull: true, description: 'PAID (đúng hạn), LATE (trả trễ), PARTIAL (trả một phần), MISSED (chưa trả)' },
+    ],
+  },
+  {
+    name: 'DAILY_BALANCES',
+    description:
+      'Số dư cuối ngày của từng tài khoản, từ 01/10 đến 31/12/2025 (dùng ở Level 06). Mỗi tài khoản có một dòng cho mỗi ngày đang mở. Số dư theo đơn vị tiền tệ của tài khoản (xem ACCOUNTS.currency). Ngoài giao dịch trong TRANSACTIONS, số dư còn thay đổi do lãi, phí, giao dịch nội bộ không có trong mẫu.',
+    columns: [
+      { name: 'account_id', type: 'INTEGER', pk: true, notNull: true, fk: fk('ACCOUNTS', 'account_id'), description: 'Tài khoản (khóa ngoại; cùng balance_date tạo thành khóa chính)' },
+      { name: 'balance_date', type: 'TEXT', pk: true, notNull: true, description: 'Ngày chốt số dư (YYYY-MM-DD)' },
+      { name: 'balance', type: 'NUMERIC', pk: false, notNull: true, description: 'Số dư cuối ngày, theo loại tiền của tài khoản' },
+    ],
+  },
+  {
+    name: 'BRANCH_REPORT_SUBMITTED',
+    description: 'Số liệu các chi nhánh đã gửi báo cáo tháng 10–12/2025 (dùng ở Level 06 để đối chiếu). Có thể có sai sót.',
+    columns: [
+      { name: 'branch_id', type: 'INTEGER', pk: true, notNull: true, fk: fk('BRANCHES', 'branch_id'), description: 'Chi nhánh báo cáo (khóa ngoại)' },
+      { name: 'report_month', type: 'TEXT', pk: true, notNull: true, description: 'Tháng báo cáo YYYY-MM' },
+      {
+        name: 'metric',
+        type: 'TEXT',
+        pk: true,
+        notNull: true,
+        description: 'SO_DU_CUOI_THANG (tổng số dư VND ngày cuối tháng), SO_DU_BINH_QUAN (số dư VND bình quân ngày trong tháng, làm tròn đến đồng), SO_TK_CO_SO_DU (số tài khoản VND có số dư > 0 ngày cuối tháng)',
+      },
+      { name: 'value', type: 'NUMERIC', pk: false, notNull: true, description: 'Giá trị chi nhánh đã báo cáo' },
     ],
   },
 ]

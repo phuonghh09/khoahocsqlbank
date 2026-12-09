@@ -8,8 +8,9 @@ Nhân viên ngân hàng **chưa từng học CSDL/SQL**. Do đó:
 
 - Viết bằng tiếng Việt, câu ngắn, ví dụ lấy từ nghiệp vụ ngân hàng.
 - Thuật ngữ tiếng Anh được giải thích ngay lần đầu xuất hiện, ví dụ: **KYC (Know Your Customer – Định danh khách hàng)**.
-- Mỗi chương chỉ dùng kiến thức của các chương trước. Level 04 (thực hành ngân hàng) không giới thiệu cú pháp mới. Level 05 (nâng cao và làm việc an toàn) giới thiệu truy vấn con, CTE, hàm cửa sổ, VIEW, DML/transaction theo thứ tự ch21 → ch25; ch26 (dùng AI) là chương tổng kết, chỉ dùng kiến thức đã học.
-- Không đưa các chủ đề nâng cao như CTE, window function, index hay quản trị database vào khóa học.
+- Mỗi chương chỉ dùng kiến thức của các chương trước. Level 04 (thực hành ngân hàng) không giới thiệu cú pháp mới. Level 05 (nâng cao và làm việc an toàn) giới thiệu truy vấn con, CTE, hàm cửa sổ, VIEW, DML/transaction theo thứ tự ch21 → ch25; ch26 (dùng AI) là chương tổng kết, chỉ dùng kiến thức đã học. Level 06 (làm báo cáo thực tế) không giới thiệu cú pháp mới, trừ `EXPLAIN QUERY PLAN` và `CREATE INDEX` ở ch30, chỉ dạy ở mức đọc hiểu.
+- Không đưa quản trị database (phân quyền, sao lưu, tối ưu hóa chuyên sâu) vào khóa học.
+- Bài tập sửa script cũ dùng trường `starterSql`: script phải chạy được nhưng cho kết quả sai (có test kiểm tra). Không đặt khối mã trong đề bài vì RichText không hỗ trợ.
 
 ## Cấu trúc bắt buộc của một chương (12 phần)
 
@@ -45,7 +46,7 @@ Không để nội dung tạm như "sẽ cập nhật", "TODO".
   - `self`: bài tự luận.
 - Lời giải `resultset` phải trả về ít nhất 1 dòng.
 - Đề bài phải nêu rõ **tên và thứ tự cột** cần hiển thị.
-- Bài tập Level 04 gắn `banking: true`. Điểm bài tập Level 04 tính vào nhóm "Thực hành nghiệp vụ ngân hàng" (30%).
+- Bài tập Level 04 và Level 06 gắn `banking: true`. Điểm bài tập hai cấp độ này tính vào nhóm "Thực hành nghiệp vụ ngân hàng" (40%).
 
 ## Dữ liệu và nghiệp vụ
 

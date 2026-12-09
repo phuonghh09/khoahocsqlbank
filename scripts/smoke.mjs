@@ -34,7 +34,7 @@ try {
     const distFiles = readdirSync(new URL('../dist/', import.meta.url))
     if (distFiles.length !== 1 || distFiles[0] !== 'index.html') throw new Error(`dist có: ${distFiles.join(', ')}`)
   })
-  for (const [path, needle] of [['/', 'Lộ trình 5 cấp độ'], ['/curriculum', 'Level 01'], ['/glossary', 'thuật ngữ'], ['/progress', 'Theo cấp độ và chương'], ['/quiz', 'Bài đánh giá cuối khóa'], ['/exercises', 'Chương 1'], ['/settings', 'Cỡ chữ'], ['/lessons/ch20', 'Báo cáo kiểm soát'], ['/lessons/ch24', 'Bảo mật dữ liệu'], ['/quiz/level-L05', 'Level 05'], ['/khong-ton-tai', 'Không tìm thấy trang']]) {
+  for (const [path, needle] of [['/', 'Lộ trình 6 cấp độ'], ['/curriculum', 'Level 01'], ['/glossary', 'thuật ngữ'], ['/progress', 'Theo cấp độ và chương'], ['/quiz', 'Bài đánh giá cuối khóa'], ['/exercises', 'Chương 1'], ['/settings', 'Cỡ chữ'], ['/workplace', 'Bảng đối chiếu cú pháp'], ['/lessons/ch20', 'Báo cáo kiểm soát'], ['/lessons/ch24', 'Bảo mật dữ liệu'], ['/quiz/level-L05', 'Level 05'], ['/khong-ton-tai', 'Không tìm thấy trang']]) {
     await check(`Trang ${path}`, async () => {
       await open(path)
       await page.waitForFunction((n) => document.body.innerText.includes(n), { timeout: 8000 }, needle)

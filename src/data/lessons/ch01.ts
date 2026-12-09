@@ -9,7 +9,7 @@ const lesson: Lesson = {
     'Giải thích được **dữ liệu** là gì và vì sao ngân hàng cần quản lý dữ liệu chặt chẽ.',
     'Phân biệt **database**, **DBMS** và **RDBMS**.',
     'Nhận diện **bảng, dòng, cột** trên dữ liệu ngân hàng.',
-    'Biết 6 bảng của database thực hành **BANK_DEMO** và chạy câu truy vấn đầu tiên.',
+    'Biết 6 bảng chính của database thực hành **BANK_DEMO** và chạy câu truy vấn đầu tiên.',
   ],
   scenario: [
     'Chị Lan là giao dịch viên tại Chi nhánh Hoàn Kiếm. Mỗi ngày chị mở hồ sơ khách hàng, kiểm tra số dư, xem lịch sử giao dịch… Tất cả những thông tin đó không nằm trong sổ sách giấy mà được lưu trong **cơ sở dữ liệu** của ngân hàng.',
@@ -162,7 +162,7 @@ const lesson: Lesson = {
     'Dữ liệu là các sự kiện được ghi lại; khi được tổ chức sẽ trở thành thông tin hỗ trợ quyết định.',
     'Database là tập hợp dữ liệu có tổ chức; DBMS là phần mềm quản lý nó; RDBMS tổ chức dữ liệu thành các bảng liên kết.',
     'Bảng gồm cột (thuộc tính) và dòng (đối tượng cụ thể).',
-    'BANK_DEMO có 6 bảng: BRANCHES, CUSTOMERS, ACCOUNTS, TRANSACTIONS, LOANS, REPAYMENTS – tất cả là dữ liệu giả lập.',
+    'BANK_DEMO có 6 bảng chính: BRANCHES, CUSTOMERS, ACCOUNTS, TRANSACTIONS, LOANS, REPAYMENTS (Level 06 dùng thêm 2 bảng số liệu theo ngày) – tất cả là dữ liệu giả lập.',
   ],
   terms: [
     { term: 'Database', meaning: 'Cơ sở dữ liệu – tập hợp dữ liệu có tổ chức.' },

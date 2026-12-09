@@ -40,6 +40,7 @@ src/
 │   ├── lessons/    # ch01.ts … ch26.ts — nội dung từng chương
 │   ├── outline.ts  # 5 cấp độ, 26 chương cho người mới bắt đầu (metadata nhẹ)
 │   ├── glossary.ts, sampleQueries.ts, levelTests.ts
+│   ├── workplace.ts # Trang "Áp dụng vào công việc": đối chiếu SQLite ↔ Oracle / SQL Server (chỉ tra cứu)
 ├── types/          # Kiểu dữ liệu Lesson, Exercise, Quiz, Progress, Schema
 └── styles/
 docs/               # Tài liệu
@@ -60,7 +61,8 @@ Xem `src/types/index.ts`. Tóm tắt:
 
 ## 5. BANK_DEMO
 
-- 6 bảng: BRANCHES (20), CUSTOMERS (1.000), ACCOUNTS (1.500), TRANSACTIONS (10.000), LOANS (500), REPAYMENTS (2.000).
+- 6 bảng chính: BRANCHES (20), CUSTOMERS (1.000), ACCOUNTS (1.500), TRANSACTIONS (10.000), LOANS (500), REPAYMENTS (2.000).
+- 2 bảng cho Level 06: DAILY_BALANCES (~120.000 dòng số dư cuối ngày 01/10–31/12/2025, `WITHOUT ROWID`) và BRANCH_REPORT_SUBMITTED (số liệu chi nhánh đã báo cáo, có 4 sai sót cố ý – xem `REPORT_ERRORS` trong generator). Hai bảng này sinh sau và không dùng PRNG nên 6 bảng chính không đổi.
 - Sinh bằng PRNG `mulberry32` với **seed cố định** → mọi máy đều có cùng dữ liệu, nên kết quả kỳ vọng của bài tập luôn ổn định.
 - **Ngày tham chiếu** của khóa học: `2025-12-31` (dùng thay `CURRENT_DATE` khi tính DPD, tuổi tài khoản… để kết quả không đổi theo thời gian).
 - Dữ liệu có chủ đích chứa NULL, khoảng trắng thừa, chữ hoa/thường lẫn lộn, hồ sơ trùng lặp, giao dịch thất bại/đảo, khoản vay quá hạn — phục vụ bài học về chất lượng dữ liệu.
@@ -76,7 +78,7 @@ Worker được nhúng inline (`?worker&inline`, định dạng classic/iife –
 
 ## 7. Điểm số
 
-Tỷ trọng: Quiz 20% · Bài tập Level 01–03 và Level 05 40% · Thực hành nghiệp vụ ngân hàng (bài tập Level 04) 40%. Khóa học không có dự án cuối khóa.
+Tỷ trọng: Quiz 20% · Bài tập Level 01–03 và Level 05 40% · Thực hành nghiệp vụ ngân hàng (bài tập Level 04 và Level 06) 40%. Khóa học không có dự án cuối khóa.
 
 Level 05 (SQL nâng cao và làm việc an toàn với dữ liệu) đặt **sau** Level 04 để không phải đánh số lại chương 16–20 (tiến độ học lưu theo mã chương `chXX`). Các chương Level 04 chỉ dùng kiến thức ch01–15.
 

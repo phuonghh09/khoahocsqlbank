@@ -3,7 +3,7 @@
 // Playground (truy vấn mẫu, cấu trúc bảng, xác nhận lệnh sửa dữ liệu, reset, clear, lịch sử, timeout),
 // Thuật ngữ, Bài tập (bộ lọc), Tiến độ, Dashboard, Cài đặt (tên, chế độ tối, cỡ chữ, reset).
 // Dùng: npm run build && npm run e2e
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import puppeteer from 'puppeteer-core'
 
@@ -13,13 +13,14 @@ const FILE = new URL('../dist/index.html', import.meta.url)
 const REMOTE = process.env.E2E_URL?.replace(/[#/]+$/, '')
 if (!REMOTE && !existsSync(FILE)) throw new Error('Chưa có dist/index.html – hãy chạy npm run build trước.')
 const BASE = REMOTE ? REMOTE + '/#' : pathToFileURL(FILE.pathname).href + '#'
-// Quy mô khóa học (khớp src/data/outline.ts). Đổi giáo trình thì sửa ở đây.
-const N_CH = 26
-const LEVEL_IDS = ['L01', 'L02', 'L03', 'L04', 'L05']
+// Quy mô khóa học: đọc trực tiếp từ src/data/outline.ts để không phải sửa tay khi thêm chương / cấp độ.
+const OUTLINE = readFileSync(new URL('../src/data/outline.ts', import.meta.url), 'utf8')
+const CHAPTER_IDS = [...OUTLINE.matchAll(/^\s*c\((\d+),\s*'L\d+'/gm)].map((m) => `ch${m[1].padStart(2, '0')}`)
+const LEVEL_IDS = [...OUTLINE.matchAll(/^\s*id: '(L\d+)'/gm)].map((m) => m[1])
+const N_CH = CHAPTER_IDS.length
 const N_EX = N_CH * 3 // 3 bài tập mỗi chương
 const N_FINAL = LEVEL_IDS.length * 6 // 2 câu tổng hợp + 4 câu chương mỗi cấp độ
 const N_SAMPLES = 14
-const CHAPTER_IDS = Array.from({ length: N_CH }, (_, i) => `ch${String(i + 1).padStart(2, '0')}`)
 
 const errors = []
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] })

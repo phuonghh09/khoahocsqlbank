@@ -92,8 +92,10 @@ export interface Exercise {
   solution: string
   explanation: RichText
   check: ExerciseCheck
-  /** Bài thuộc nhóm thực hành nghiệp vụ ngân hàng (Level 04) – trọng số riêng. */
+  /** Bài thuộc nhóm thực hành nghiệp vụ ngân hàng (Level 04, Level 06) – trọng số riêng. */
   banking?: boolean
+  /** Script có sẵn được nạp vào ô soạn thảo (bài "đọc và sửa script cũ"). Phải chạy được nhưng không đạt khi chấm. */
+  starterSql?: string
 }
 
 export interface QuizQuestion {

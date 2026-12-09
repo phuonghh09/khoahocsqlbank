@@ -2,12 +2,14 @@
 
 Khóa học SQL tương tác bằng tiếng Việt dành cho **nhân viên ngân hàng mới bắt đầu** – chưa biết gì về cơ sở dữ liệu (CSDL) và SQL. Học viên đọc bài, chạy SQL thật ngay trong trình duyệt trên database giả lập **BANK_DEMO**, làm bài tập được chấm tự động và các bài kiểm tra.
 
-- **5 cấp độ · 26 chương · khoảng 46 giờ học**, kèm bài kiểm tra từng cấp độ và bài đánh giá cuối khóa
+- **6 cấp độ · 31 chương · khoảng 56 giờ học**, kèm bài kiểm tra từng cấp độ và bài đánh giá cuối khóa
   1. Nền tảng CSDL (ch01–05)
   2. SQL căn bản (ch06–11)
   3. Tổng hợp và kết hợp bảng (ch12–15)
   4. Thực hành dữ liệu ngân hàng (ch16–20)
   5. SQL nâng cao và làm việc an toàn với dữ liệu (ch21–26): truy vấn con, CTE, hàm cửa sổ, bảo mật dữ liệu, thêm/sửa/xóa và transaction, dùng AI hỗ trợ viết SQL an toàn
+  6. Làm báo cáo thực tế (ch27–31): từ yêu cầu nghiệp vụ đến truy vấn, số dư cuối kỳ và bình quân, tự kiểm tra và đối chiếu số liệu, đọc hiểu và sửa script có sẵn, case study báo cáo tháng 12
+- Trang **Áp dụng vào công việc**: đối chiếu cú pháp SQLite với Oracle và SQL Server, ví dụ viết lại cho từng hệ quản trị và checklist trước khi chạy trên hệ thống thật.
 - Mỗi chương gồm: mục tiêu, tình huống, khái niệm, cú pháp, ví dụ chạy được, thực hành có hướng dẫn, 3 bài tập (cơ bản → thử thách), lỗi thường gặp, quiz, tóm tắt và thuật ngữ.
 - Toàn bộ ứng dụng là **1 file HTML**: không có máy chủ, không cần API key, không cần tài khoản.
 

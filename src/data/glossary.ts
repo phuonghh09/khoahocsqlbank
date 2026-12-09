@@ -3,7 +3,7 @@ import type { GlossaryEntry } from '@/types'
 export const GLOSSARY: GlossaryEntry[] = [
   // ----- Database -----
   { term: 'Dữ liệu (Data)', category: 'Database', meaning: 'Các sự kiện, con số, văn bản được ghi lại. Ví dụ: số dư 15.000.000đ, ngày giao dịch 2025-03-01.', example: 'Một dòng giao dịch: tài khoản TK00000012, rút 2.000.000đ qua ATM.' },
-  { term: 'Database (Cơ sở dữ liệu)', category: 'Database', meaning: 'Tập hợp dữ liệu có tổ chức, lưu trữ lâu dài, cho phép nhiều người truy cập và tìm kiếm nhanh.', example: 'BANK_DEMO là một cơ sở dữ liệu gồm 6 bảng.' },
+  { term: 'Database (Cơ sở dữ liệu)', category: 'Database', meaning: 'Tập hợp dữ liệu có tổ chức, lưu trữ lâu dài, cho phép nhiều người truy cập và tìm kiếm nhanh.', example: 'BANK_DEMO là một cơ sở dữ liệu gồm 6 bảng chính và 2 bảng số liệu theo ngày.' },
   { term: 'DBMS', category: 'Database', meaning: 'Database Management System – phần mềm quản lý cơ sở dữ liệu: lưu trữ, truy vấn, phân quyền, sao lưu.', example: 'Oracle, SQL Server, PostgreSQL, MySQL, SQLite.' },
   { term: 'RDBMS', category: 'Database', meaning: 'Relational DBMS – hệ quản trị cơ sở dữ liệu quan hệ, tổ chức dữ liệu thành các bảng có liên kết với nhau.' },
   { term: 'Bảng (Table)', category: 'Database', meaning: 'Nơi lưu một loại đối tượng, gồm các cột và các dòng.', example: 'Bảng CUSTOMERS lưu hồ sơ khách hàng.' },

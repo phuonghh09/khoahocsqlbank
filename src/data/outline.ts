@@ -51,6 +51,16 @@ export const LEVELS: Level[] = [
     color: 'amber',
     chapterIds: ['ch21', 'ch22', 'ch23', 'ch24', 'ch25', 'ch26'],
   },
+  {
+    id: 'L06',
+    number: 6,
+    title: 'Làm báo cáo thực tế',
+    subtitle: 'Real-world Reporting',
+    goal: 'Từ yêu cầu nghiệp vụ đến báo cáo đúng: làm rõ chỉ tiêu, dùng đúng số liệu theo ngày, tự kiểm tra và đối chiếu số liệu trước khi gửi.',
+    durationHours: 10,
+    color: 'slate',
+    chapterIds: ['ch27', 'ch28', 'ch29', 'ch30', 'ch31'],
+  },
 ]
 
 const c = (number: number, levelId: string, title: string, summary: string, durationMin: number, hasSqlPractice = true): ChapterMeta => ({
@@ -90,6 +100,11 @@ export const CHAPTERS: ChapterMeta[] = [
   c(24, 'L05', 'Bảo mật dữ liệu', 'Dữ liệu nhạy cảm, quyền tối thiểu, VIEW và che dữ liệu, SQL injection và truy vấn có tham số.', 100),
   c(25, 'L05', 'Thêm, sửa, xóa dữ liệu và transaction', 'INSERT, UPDATE, DELETE an toàn; BEGIN, COMMIT, ROLLBACK và bốn tính chất ACID qua ví dụ chuyển khoản.', 110),
   c(26, 'L05', 'Dùng AI hỗ trợ viết SQL an toàn', 'Mô tả yêu cầu cho AI, thông tin được và không được chia sẻ, kiểm tra và đối chiếu câu SQL do AI viết.', 100),
+  c(27, 'L06', 'Từ yêu cầu nghiệp vụ đến câu truy vấn', 'Năm câu hỏi làm rõ yêu cầu, viết định nghĩa chỉ tiêu, ghi giả định, khám phá dữ liệu và tách câu lệnh thành các bước.', 100),
+  c(28, 'L06', 'Dữ liệu theo ngày: số dư cuối kỳ và bình quân', 'Số liệu thời điểm và thời kỳ, bảng số dư theo ngày (snapshot), số dư cuối kỳ, số dư bình quân và tăng trưởng so với tháng trước.', 120),
+  c(29, 'L06', 'Tự kiểm tra và đối chiếu số liệu', 'Năm bước tự kiểm tra, phát hiện JOIN nhân bản dòng, tìm khóa trùng, đối chiếu với số đã báo cáo và giải trình chênh lệch.', 120),
+  c(30, 'L06', 'Đọc hiểu, sửa và tăng tốc script có sẵn', 'Đọc script theo thứ tự thực hiện, đổi kỳ báo cáo, năm lỗi hay gặp, index và EXPLAIN QUERY PLAN.', 110),
+  c(31, 'L06', 'Case study: báo cáo huy động và cho vay tháng 12', 'Đi trọn quy trình một báo cáo thật: định nghĩa, câu lệnh theo từng chỉ tiêu, tự kiểm tra, đối chiếu và trình bày cho lãnh đạo.', 130),
 ]
 
 /** Con số tổng quan hiển thị trên giao diện – luôn tính từ outline, không gõ cố định. */
